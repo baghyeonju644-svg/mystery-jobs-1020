@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>신비로운 직업 1020 진로 탐험대</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef2ff;
+      --text: #182032;
+      --muted: #5b667a;
+      --border: #dce3ef;
+      --primary: #3b5bdb;
+      --accent: #0ca678;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(24, 32, 50, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #364fc7 0%, #5f3dc4 100%);
+      color: #fff;
+      padding: 24px 20px 30px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .toolbar-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .api-bar {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .api-bar label {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .api-bar input, .api-bar select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .api-bar input {
+      flex: 1 1 220px;
+      min-width: 160px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: #12b886; color: #fff; }
+    .btn-primary:hover { background: #0ca678; }
+    .btn-test { background: #fcc419; color: #182032; }
+    .btn-test:hover { background: #fab005; }
+    .btn-import { background: #e7f5ff; color: #1864ab; }
+    .btn-import:hover { background: #d0ebff; }
+
+    .api-status {
+      width: 100%;
+      font-size: 0.82rem;
+      color: #d3f9d8;
+    }
+
+    .controls {
+      margin-top: -14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1 1 280px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.14);
+    }
+
+    .count-badge {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 12px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+    }
+
+    .filter-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .grid {
+      margin: 20px 0 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #91a7ff;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .job-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .type-pill {
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .job-desc {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      color: #495057;
+      background: #f1f3f5;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 6px 0 0;
+      font-size: 1.35rem;
+    }
+
+    .close-btn {
+      background: #f1f3f5;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .detail-section {
+      margin-top: 14px;
+      background: #f8f9fc;
+      border: 1px solid #e9edf5;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .detail-section h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .detail-section ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .detail-section li {
+      margin-bottom: 5px;
+      font-size: 0.93rem;
+    }
+
+    .notice-pill {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff9db;
+      color: #8f5800;
+      border: 1px solid #ffe066;
+    }
+
+    .loading-box {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    textarea.json-box {
+      width: 100%;
+      min-height: 180px;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 0.85rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>신비로운 직업 1020 진로 탐험대</h1>
+      <p class="subtitle">직업을 클릭하면 하는 일, 전공 대학 및 학과, 지금 할 수 있는 준비를 초등학생 눈높이로 알려줍니다.</p>
+
+      <div class="toolbar-grid">
+        <div class="api-bar">
+          <label for="apiKeyInput">API 키</label>
+          <input id="apiKeyInput" type="password" autocomplete="off" />
+          <select id="modelSelect" aria-label="Gemini 모델 선택">
+            <option value="auto">자동 전환 (혼잡 시 다른 모델 사용)</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+            <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+            <option value="gemini-3.8-flash-lite">gemini-3.8-flash-lite</option>
+          </select>
+          <button id="saveKeyBtn" class="btn btn-primary" type="button">저장</button>
+          <button id="testKeyBtn" class="btn btn-test" type="button">연결 테스트</button>
+          <button id="openImportBtn" class="btn btn-import" type="button">1020개 데이터 불러오기</button>
+          <div id="apiStatus" class="api-status"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="search-row">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="직업 이름이나 키워드로 검색하세요 (예: 드론, 우주, 로봇, 환경)"
+        />
+        <span id="resultCount" class="count-badge">0개 직업</span>
+      </div>
+      <div id="filterRow" class="filter-row"></div>
+    </section>
+
+    <section id="jobsGrid" class="grid"></section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span id="modalType" class="type-pill"></span>
+          <h2 id="modalTitle" class="modal-title"></h2>
+        </div>
+        <button id="closeModalBtn" class="close-btn" type="button">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_API_KEY = "";
+    const FALLBACK_MODELS = [
+      "gemini-3.8-flash",
+      "gemini-3-flash-preview",
+      "gemini-3.8-flash-lite"
+    ];
+
+    const SAMPLE_JOBS = [{"id":1,"title":"1인 크리에이터(유튜버)","type":"A","typeLabel":"예술형","summary":"A · 뉴미디어","tags":["유튜브채널","구독과좋아요","재미있는영상","크리에이터"]},{"id":2,"title":"3D 가상 아바타 의상 디자이너","type":"A","typeLabel":"예술형","summary":"A · 가상 패션","tags":["아바타옷입히기","가상패션아이템","반짝이는날개","디지털패션쇼"]},{"id":3,"title":"3D 게임 캐릭터 모델러","type":"A","typeLabel":"예술형","summary":"A · 3D 그래픽","tags":["3D폴리곤","입체캐릭터","360도모델링","게임그래픽"]},{"id":4,"title":"3D 캐릭터 애니메이팅 리거","type":"A","typeLabel":"예술형","summary":"A · 캐릭터 테크","tags":["관절뼈대심기","자연스러운움직임","3D리깅","달리기애니메이션"]},{"id":5,"title":"3D 프린팅 건축 기술자","type":"R","typeLabel":"실재형","summary":"R · 미래 건축","tags":["3D프린터집","콘크리트출력","빠른집짓기","미래건축"]},{"id":6,"title":"가계도 족보 편찬 연구원","type":"C","typeLabel":"관습형","summary":"C · 가문 기록","tags":["족보편찬","뿌리찾기","가계도정리","한자해독"]},{"id":7,"title":"가구 디자이너","type":"A","typeLabel":"예술형","summary":"A · 가구 아트","tags":["구름소파","원목디자인책상","편안한의자","감성가구"]},{"id":8,"title":"가맹거래사","type":"E","typeLabel":"진취형","summary":"E · 가맹사업 상담","tags":[]},{"id":9,"title":"가방·백팩 디자이너","type":"A","typeLabel":"예술형","summary":"A · 잡화 디자인","tags":["예쁜책가방","가죽백팩","수납공간포켓","패션가방"]},{"id":10,"title":"가상자산 거래소 이사","type":"E","typeLabel":"진취형","summary":"E · 디지털 금융","tags":["암호화폐","24시간거래","핀테크","블록체인"]},{"id":11,"title":"가상현실 멀미 저감 연구원","type":"I","typeLabel":"탐구형","summary":"I · 인간공학","tags":["VR멀미방지","편안한화면","시각균형","인체공학"]},{"id":12,"title":"가상현실(VR) 메타버스 아티스트","type":"A","typeLabel":"예술형","summary":"A · 실감 예술","tags":[]},{"id":13,"title":"가수(K-POP 아이돌)","type":"A","typeLabel":"예술형","summary":"A · 보컬 공연","tags":["무대위가창력","아이돌보컬","팬들의환호","하이라이트고음"]},{"id":14,"title":"가전제품 전자파 적합성 시험관","type":"C","typeLabel":"관습형","summary":"C · 전기 안전","tags":["전자파측정","전기안전인증","안전기준","가전시험"]},{"id":15,"title":"가전제품 홈케어 엔지니어","type":"R","typeLabel":"실재형","summary":"R · 가전 케어","tags":["가전홈케어","정밀분해","고압세척","위생관리"]},{"id":16,"title":"가정폭력 피해자 쉼터 상담원","type":"S","typeLabel":"사회형","summary":"S · 여성 안전","tags":["비밀쉼터","안전보호","긴급구조","마음치유"]},{"id":17,"title":"가족사진 감성 포토그래퍼","type":"S","typeLabel":"사회형","summary":"S · 사진 서비스","tags":["까르르웃음","가족사진","인생한컷","행복포착"]},{"id":18,"title":"가족상담사","type":"S","typeLabel":"사회형","summary":"S · 가족 관계","tags":["가족화해","서로이해하기","대화법코칭","행복한집"]},{"id":19,"title":"가죽 가방 공예가","type":"A","typeLabel":"예술형","summary":"A · 가죽 공예","tags":["통가죽지갑","손바느질새들스티치","멋스러운손때","가죽공방"]},{"id":20,"title":"가죽 소파 복원사","type":"R","typeLabel":"실재형","summary":"R · 가구 수리","tags":["소파가죽","가구살리기","쿠션충전","손기술"]},{"id":21,"title":"간판 제작·설치원","type":"R","typeLabel":"실재형","summary":"R · 옥외 광고","tags":["반짝간판","LED글자","크레인설치","용접"]},{"id":22,"title":"간호조무사","type":"S","typeLabel":"사회형","summary":"S · 간호 지원","tags":["환자돌봄","간호지원","진료보조","건강관리"]},{"id":23,"title":"감사원 감사관","type":"C","typeLabel":"관습형","summary":"C · 국가 감사","tags":["국가감사","세금감시","청렴조사","예산점검"]},{"id":24,"title":"감성 에세이 작가","type":"A","typeLabel":"예술형","summary":"A · 에세이","tags":["따뜻한위로","토닥토닥에세이","마음치유","베스트셀러글"]},{"id":25,"title":"감정평가사","type":"C","typeLabel":"관습형","summary":"C · 자산 평가","tags":[]},{"id":26,"title":"개발도상국 도서관 설립 활동가","type":"S","typeLabel":"사회형","summary":"S · 교육 나눔","tags":["책날개","시골도서관","배움의기쁨","동화책선물"]},{"id":27,"title":"개인정보보호 감독관","type":"C","typeLabel":"관습형","summary":"C · 개인정보 관리","tags":["개인정보보호","주민번호암호화","유출방지","보안원칙"]},{"id":28,"title":"거짓말 탐지 심리 분석관","type":"I","typeLabel":"탐구형","summary":"I · 법심리학","tags":["거짓말탐지","심장박동수","손땀측정","진실찾기"]},{"id":29,"title":"건강보험공단 급여 심사역","type":"C","typeLabel":"관습형","summary":"C · 보험 심사","tags":["건강보험심사","진료비검토","국민보험료지킴이","공정심사"]},{"id":30,"title":"건축 예술가(건축가)","type":"A","typeLabel":"예술형","summary":"A · 공간 예술","tags":[]},{"id":31,"title":"건축자재 품질시험원","type":"C","typeLabel":"관습형","summary":"C · 건축 안전","tags":["건축품질","안전진단","비파괴검사","튼튼한건물"]},{"id":32,"title":"검색엔진 최적화 엔지니어","type":"I","typeLabel":"탐구형","summary":"I · 정보 검색","tags":["정확한검색","궁금증해결","정보정렬","키워드매칭"]},{"id":33,"title":"게임 리그 해설가 & 디렉터","type":"E","typeLabel":"진취형","summary":"E · e스포츠 중계","tags":[]},{"id":34,"title":"게임 배경음악(BGM) 작곡가","type":"A","typeLabel":"예술형","summary":"A · 게임 사운드","tags":[]},{"id":35,"title":"게임 밸런스 수학 디자이너","type":"I","typeLabel":"탐구형","summary":"I · 게임 수학","tags":["게임공격력","황금밸런스","확률조절","수치기획"]},{"id":36,"title":"게임 세계관 스토리 기획자","type":"A","typeLabel":"예술형","summary":"A · 게임 서사","tags":[]},{"id":37,"title":"게임 스트리머","type":"A","typeLabel":"예술형","summary":"A · 게임 방송","tags":["생방송스트리밍","게임플레이","실시간소통","유쾌한입담"]},{"id":38,"title":"게임 이펙트(특수효과) 디자이너","type":"A","typeLabel":"예술형","summary":"A · 게임 이펙트","tags":[]},{"id":39,"title":"게임 캐릭터 원화가","type":"A","typeLabel":"예술형","summary":"A · 게임 그래픽","tags":[]},{"id":40,"title":"게임 퍼블리셔","type":"E","typeLabel":"진취형","summary":"E · 게임 유통","tags":[]},{"id":41,"title":"게임 프로그래머","type":"I","typeLabel":"탐구형","summary":"I · 게임 개발","tags":[]},{"id":42,"title":"게임 UI/UX 디자이너","type":"A","typeLabel":"예술형","summary":"A · 게임 인터페이스","tags":[]},{"id":43,"title":"경마 마주 & 레이싱 총괄","type":"E","typeLabel":"진취형","summary":"E · 스포츠 레이싱","tags":["명마관리","레이싱팀","승부사","우승트로피"]},{"id":44,"title":"경매 컨설턴트","type":"E","typeLabel":"진취형","summary":"E · 법원 경매","tags":[]},{"id":45,"title":"경비행기 교관","type":"R","typeLabel":"실재형","summary":"R · 항공 교육","tags":["비행훈련","이착륙","하늘체험","조종술"]},{"id":46,"title":"경영지도사","type":"E","typeLabel":"진취형","summary":"E · 경영 상담","tags":["경영상담","문제해결","회사운영","개선계획"]},{"id":47,"title":"경찰견 훈련사","type":"R","typeLabel":"실재형","summary":"R · 특수견 훈련","tags":["특수견","교감","냄새추적","훈련"]},{"id":48,"title":"경찰관","type":"R","typeLabel":"실재형","summary":"R · 공공 안전","tags":["안전","정의","순찰","체력"]},{"id":49,"title":"경찰청 범죄통계 분석관","type":"C","typeLabel":"관습형","summary":"C · 치안 통계","tags":[]},{"id":50,"title":"경호원","type":"R","typeLabel":"실재형","summary":"R · 신변 보호","tags":[]},{"id":51,"title":"계량검정원 (법정계량검사원)","type":"C","typeLabel":"관습형","summary":"C · 계량 검정","tags":[]},{"id":52,"title":"계산수학 연구원","type":"I","typeLabel":"탐구형","summary":"I · 응용 수학","tags":["계산수학","알고리즘수학","최적화원리","도형의신비"]},{"id":53,"title":"계약서 검토 전문 변호사","type":"C","typeLabel":"관습형","summary":"C · 법률 서식","tags":[]},{"id":54,"title":"고객센터 감성 상담사","type":"S","typeLabel":"사회형","summary":"S · 고객 케어","tags":["공감의경청","화풀어드리기","신속한교환","친절상담"]},{"id":55,"title":"고고학자","type":"I","typeLabel":"탐구형","summary":"I · 문화재 발굴","tags":["유적지발굴","옛날보물","문화재붓질","역사탐정"]},{"id":56,"title":"고대 건축 복원 연구원","type":"I","typeLabel":"탐구형","summary":"I · 건축 사학","tags":["목탑복원","옛날건축","3D역사복원","문화재재현"]},{"id":57,"title":"고등학교 교사","type":"S","typeLabel":"사회형","summary":"S · 고등 교육","tags":["학습지도","진학상담","열정티칭","멘토링"]},{"id":58,"title":"고문서 한문 해독 전문가","type":"I","typeLabel":"탐구형","summary":"I · 고전문헌학","tags":["옛날한자","왕의비밀편지","쉬운번역","고서해독"]},{"id":59,"title":"고생물학자(공룡 화석 연구원)","type":"I","typeLabel":"탐구형","summary":"I · 고생물학","tags":["공룡화석","티라노뼈","화석발굴","쥐라기비밀"]},{"id":60,"title":"고압 송전탑 작업원","type":"R","typeLabel":"실재형","summary":"R · 전력 송전","tags":["철탑작업","고공사다리","전선연결","안전로프"]},{"id":61,"title":"고양이 행동교정 전문가","type":"S","typeLabel":"사회형","summary":"S · 고양이 케어","tags":["골골송","고양이언어","환경풍부화","냥이집사"]},{"id":62,"title":"고지도 디지털 복원사","type":"C","typeLabel":"관습형","summary":"C · 지도 정보","tags":["고지도스캔","대동여지도","디지털지도","역사지리"]},{"id":63,"title":"곤충 로봇 생체 모방 공학자","type":"I","typeLabel":"탐구형","summary":"I · 생체 모방","tags":["파리로봇","초소형드론","재난인명구조","벽타기로봇"]},{"id":64,"title":"곤충 생태 체험관 해설사","type":"S","typeLabel":"사회형","summary":"S · 곤충 교육","tags":[]},{"id":65,"title":"곤충학자(파브르 연구원)","type":"I","typeLabel":"탐구형","summary":"I · 생물학","tags":["장수풍뎅이","곤충관찰","돋보기탐색","애벌레연구"]},{"id":66,"title":"골프 선수","type":"R","typeLabel":"실재형","summary":"R · 표적 스포츠","tags":["나이스샷","드라이버","그린퍼팅","홀인원"]},{"id":67,"title":"공간비즈니스 기획자 (오피스 매니저)","type":"E","typeLabel":"진취형","summary":"E · 공간 비즈니스","tags":["공간비즈니스","공유오피스","스타트업허브","입주유치"]},{"id":68,"title":"공공 갈등 해결 조정 전문가","type":"E","typeLabel":"진취형","summary":"E · 사회적 합의","tags":[]},{"id":69,"title":"공공데이터 포털 관리자","type":"C","typeLabel":"관습형","summary":"C · 열린 데이터","tags":[]},{"id":70,"title":"공공시설물(스트리트) 디자이너","type":"A","typeLabel":"예술형","summary":"A · 공공 디자인","tags":["무지개벤치","예쁜버스정류장","도시디자인","친절한공공시설"]},{"id":71,"title":"공기업 기관장","type":"E","typeLabel":"진취형","summary":"E · 공공 경영","tags":[]},{"id":72,"title":"공동주택 커뮤니티 관리원","type":"S","typeLabel":"사회형","summary":"S · 주거 복지","tags":[]},{"id":73,"title":"공연 조명 감독","type":"R","typeLabel":"실재형","summary":"R · 무대 연출","tags":["핀조명","무대불빛","콘서트조명","반짝반짝"]},{"id":74,"title":"공유공간 커뮤니티 매니저","type":"S","typeLabel":"사회형","summary":"S · 공간 운영","tags":[]},{"id":75,"title":"공익신고 처리관","type":"C","typeLabel":"관습형","summary":"C · 권익 구제","tags":["비밀보장","공익제보","부패방지","정의사회"]},{"id":76,"title":"공인중개사","type":"E","typeLabel":"진취형","summary":"E · 부동산","tags":[]},{"id":77,"title":"공인회계사 (CPA)","type":"C","typeLabel":"관습형","summary":"C · 회계 감사","tags":["회계장부","숫자의달인","기업검사","정직함"]},{"id":78,"title":"공장 자동화 로봇 정비원","type":"R","typeLabel":"실재형","summary":"R · 스마트 팩토리","tags":["로봇팔","스마트공장","관절수리","센서점검"]},{"id":79,"title":"공정거래위원회 조사관","type":"C","typeLabel":"관습형","summary":"C · 시장 감독","tags":[]},{"id":80,"title":"공정무역(Fair Trade) 기획자","type":"S","typeLabel":"사회형","summary":"S · 착한 소비","tags":["착한초콜릿","공정무역","어린이노동반대","정직한대가"]},{"id":81,"title":"공정입찰 심사관","type":"C","typeLabel":"관습형","summary":"C · 조달 심사","tags":[]},{"id":82,"title":"공증인 사무소 사무원","type":"C","typeLabel":"관습형","summary":"C · 법률 공증","tags":[]},{"id":83,"title":"공항 라운지 매니저","type":"E","typeLabel":"진취형","summary":"E · 공항 서비스","tags":["공항라운지","환대서비스","여행휴식","매니저"]},{"id":84,"title":"공항 여객 서비스 요원","type":"S","typeLabel":"사회형","summary":"S · 공항 지상직","tags":[]},{"id":85,"title":"공항 운항스케줄러 (슬롯 관리원)","type":"C","typeLabel":"관습형","summary":"C · 항공 운항","tags":[]},{"id":86,"title":"공항 유실물 관리원","type":"C","typeLabel":"관습형","summary":"C · 유실물 관리","tags":["유실물관리","공항서비스","주인찾아주기","안전보관"]},{"id":87,"title":"공항 지상 조업 스케줄러","type":"C","typeLabel":"관습형","summary":"C · 공항 램프","tags":[]},{"id":88,"title":"공항 출입국 심사관","type":"C","typeLabel":"관습형","summary":"C · 국경 관리","tags":["입국심사","여권검사","국경수호","입국스탬프"]},{"id":89,"title":"과수원 원예사","type":"R","typeLabel":"실재형","summary":"R · 과수 농업","tags":["사과따기","가지치기","달콤과일","가을수확"]},{"id":90,"title":"관광 마케터","type":"E","typeLabel":"진취형","summary":"E · 관광","tags":[]},{"id":91,"title":"관광통역안내사","type":"E","typeLabel":"진취형","summary":"E · 관광 안내","tags":["외국어안내","한국문화","관광해설","여행소통"]},{"id":92,"title":"관세사","type":"C","typeLabel":"관습형","summary":"C · 수출입 통관","tags":["세관통과","수입서류","정확한세금","무역통관"]},{"id":93,"title":"광고 기획자 (AE)","type":"E","typeLabel":"진취형","summary":"E · 광고 & 마케팅","tags":[]},{"id":94,"title":"광고 사진가","type":"E","typeLabel":"진취형","summary":"E · 사진","tags":[]},{"id":95,"title":"광고 카피라이터","type":"A","typeLabel":"예술형","summary":"A · 광고 문안","tags":[]},{"id":96,"title":"광고 카피라이터 디렉터","type":"E","typeLabel":"진취형","summary":"E · 카피라이팅","tags":["슬로건","감성카피","문장력","대중설득"]},{"id":97,"title":"광물·보석 감정 연구원","type":"I","typeLabel":"탐구형","summary":"I · 광물학","tags":["반짝인다이아","보석감정","광물결정","현미경관찰"]},{"id":98,"title":"교도관","type":"R","typeLabel":"실재형","summary":"R · 교정 안전","tags":["질서유지","교정","규칙","안전"]},{"id":99,"title":"교육 콘텐츠 기획자","type":"E","typeLabel":"진취형","summary":"E · 교육 기획","tags":["학습자료","교육기획","콘텐츠개발","배움"]},{"id":100,"title":"교육행정 공무원","type":"C","typeLabel":"관습형","summary":"C · 교육 행정","tags":["생활기록부","교육행정","학교지원","정확한기록"]},{"id":101,"title":"교통경찰관","type":"R","typeLabel":"실재형","summary":"R · 교통 안전","tags":[]},{"id":102,"title":"교통사고 충돌 시뮬레이터","type":"I","typeLabel":"탐구형","summary":"I · 교통사고 공학","tags":["바퀴자국분석","블랙박스분석","충돌속도계산","사고재구성"]},{"id":103,"title":"구글 애널리틱스 데이터 분석가","type":"C","typeLabel":"관습형","summary":"C · 웹 로그 분석","tags":[]},{"id":104,"title":"국가 표준시 측정 연구원","type":"I","typeLabel":"탐구형","summary":"I · 계량 표준","tags":["원자시계","정확한1초","표준시간","오차제로"]},{"id":105,"title":"국가기록원 기록관리사","type":"C","typeLabel":"관습형","summary":"C · 역사 보존","tags":[]},{"id":106,"title":"국가유공자 보훈 복지사","type":"S","typeLabel":"사회형","summary":"S · 보훈 나눔","tags":["참전용사예우","나라사랑","영웅의집","보훈돌봄"]},{"id":107,"title":"국립중앙도서관 사서","type":"C","typeLabel":"관습형","summary":"C · 정보 분류","tags":[]},{"id":108,"title":"국민연금 상담·관리원","type":"C","typeLabel":"관습형","summary":"C · 연금 행정","tags":["국민연금","노후보장","연금상담","평생기록"]},{"id":109,"title":"국외여행 인솔자","type":"E","typeLabel":"진취형","summary":"E · 여행","tags":["해외여행","일정관리","여행안내","여행안전"]},{"id":110,"title":"국제 마라톤 대회 총괄 기획자","type":"E","typeLabel":"진취형","summary":"E · 스포츠 페스티벌","tags":["서울마라톤","교통통제","완주메달","시민축제"]},{"id":111,"title":"국제 보건의료 구호활동가","type":"S","typeLabel":"사회형","summary":"S · 국제 의료","tags":[]},{"id":112,"title":"국제 영화제 프로그래머 (영화 기획자)","type":"E","typeLabel":"진취형","summary":"E · 영화제 기획","tags":[]},{"id":113,"title":"국제 특송 화물 영업총괄","type":"E","typeLabel":"진취형","summary":"E · 항공 물류","tags":[]},{"id":114,"title":"국제개발협력(NGO) 활동가","type":"S","typeLabel":"사회형","summary":"S · 해외 원조","tags":["굿네이버스","식수지원","학교짓기","지구촌희망"]},{"id":115,"title":"국제기구 종사자","type":"E","typeLabel":"진취형","summary":"E · 국제 협력","tags":[]},{"id":116,"title":"국제기구 행정관 (UN 등)","type":"E","typeLabel":"진취형","summary":"E · 국제 공공외교","tags":[]},{"id":117,"title":"국제통상 교섭관","type":"E","typeLabel":"진취형","summary":"E · 무역 통상","tags":["FTA협상","통상교섭","국익수호","무역전쟁"]},{"id":118,"title":"국회 법안 비용추계관","type":"C","typeLabel":"관습형","summary":"C · 예산 추계","tags":[]},{"id":119,"title":"국회 회의록 속기사","type":"C","typeLabel":"관습형","summary":"C · 의사 기록","tags":[]},{"id":120,"title":"국회의원","type":"E","typeLabel":"진취형","summary":"E · 정치 & 의정","tags":[]},{"id":121,"title":"군인","type":"R","typeLabel":"실재형","summary":"R · 국가 안보","tags":[]},{"id":122,"title":"굴착기(포크레인) 기사","type":"R","typeLabel":"실재형","summary":"R · 건설 중장비","tags":["땅파기","중장비조작","흙운반","건설현장"]},{"id":123,"title":"권투(복싱) 코치","type":"R","typeLabel":"실재형","summary":"R · 격투 스포츠","tags":["글러브","풋워크","샌드백","순발력"]},{"id":124,"title":"그라피티(벽화) 아티스트","type":"A","typeLabel":"예술형","summary":"A · 거리 예술","tags":["스프레이벽화","골목길벽화","힙한거리","스트리트아트"]},{"id":125,"title":"그린 수소 연료전지 연구원","type":"I","typeLabel":"탐구형","summary":"I · 신재생에너지","tags":["물에서얻는수소","친환경수소차","매연제로","청정에너지"]},{"id":126,"title":"극지 빙하 시추 연구원","type":"I","typeLabel":"탐구형","summary":"I · 빙하학","tags":["남극얼음","빙하시추","과거공기방울","빙하기비밀"]},{"id":127,"title":"금융 퀀트(계량 분석가)","type":"I","typeLabel":"탐구형","summary":"I · 금융 공학","tags":["수학투자","알고리즘매매","숫자패턴","금융수학"]},{"id":128,"title":"금융감독원 검사역","type":"C","typeLabel":"관습형","summary":"C · 금융 감독","tags":[]},{"id":129,"title":"기능성식품 연구원","type":"I","typeLabel":"탐구형","summary":"I · 영양 화학","tags":["기능성식품","천연대체당","건강식품","영양설계"]},{"id":130,"title":"기록물관리전문요원 (아키비스트)","type":"C","typeLabel":"관습형","summary":"C · 기록 관리","tags":[]},{"id":131,"title":"기상 데이터 축적 분석관","type":"C","typeLabel":"관습형","summary":"C · 기상 빅데이터","tags":[]},{"id":132,"title":"기상청 날씨 예보관","type":"I","typeLabel":"탐구형","summary":"I · 대기 과학","tags":["일기예보","비올까눈올까","구름사진","날씨지도"]},{"id":133,"title":"기상캐스터","type":"E","typeLabel":"진취형","summary":"E · 기상 방송","tags":["날씨예보","방송전달","기상정보","말하기"]},{"id":134,"title":"기수(경마 선수)","type":"R","typeLabel":"실재형","summary":"R · 승마 스포츠","tags":[]},{"id":135,"title":"기술지도사","type":"E","typeLabel":"진취형","summary":"E · 기술 상담","tags":["기술상담","생산개선","품질향상","문제해결"]},{"id":136,"title":"기업 구매사무원 (바이어)","type":"E","typeLabel":"진취형","summary":"E · 구매 유통","tags":["구매사무","기업바이어","가격협상","자재조달"]},{"id":137,"title":"기업 인수합병(M&A) 전문가","type":"A","typeLabel":"예술형","summary":"E · 투자 은행","tags":[]},{"id":138,"title":"기업 전담 변호사","type":"E","typeLabel":"진취형","summary":"E · 기업 법률","tags":[]},{"id":139,"title":"기업 정보보안 관리원","type":"C","typeLabel":"관습형","summary":"C · 정보 보안","tags":[]},{"id":140,"title":"기업 총무사무원","type":"C","typeLabel":"관습형","summary":"C · 사무 경영","tags":[]},{"id":141,"title":"기업 파티 플래너","type":"E","typeLabel":"진취형","summary":"E · 이벤트 연출","tags":["파티플래너","런칭쇼","화려한조명","케이터링"]},{"id":142,"title":"기후위기 생명 캠페이너","type":"S","typeLabel":"사회형","summary":"S · 환경 연대","tags":["지구살리기","북극곰구하기","탄소중립","미래세대연대"]},{"id":143,"title":"꽃게·대게잡이 어부","type":"R","typeLabel":"실재형","summary":"R · 원양 어업","tags":["그물던지기","통발낚시","만선","바다사나이"]},{"id":144,"title":"꿈 테마 시각화 아티스트","type":"A","typeLabel":"예술형","summary":"A · 초현실주의","tags":[]},{"id":145,"title":"나노광학 연구원","type":"I","typeLabel":"탐구형","summary":"I · 생체 모방 광학","tags":["나노광학","구조색신소재","생체모방","친환경빛"]},{"id":146,"title":"나이테 연대 측정가","type":"I","typeLabel":"탐구형","summary":"I · 연륜연대학","tags":["나무나이테","연도맞추기","역사의흔적","기후기록"]},{"id":147,"title":"난민 지원 구호 활동가","type":"S","typeLabel":"사회형","summary":"S · 국제 난민","tags":["유엔난민기구","구호물품","인권보호","평화구호"]},{"id":148,"title":"남북 청소년 교류 코디네이터","type":"S","typeLabel":"사회형","summary":"S · 평화 통일","tags":[]},{"id":149,"title":"내과 의사","type":"I","typeLabel":"탐구형","summary":"I · 의료 건강","tags":[]},{"id":150,"title":"내셔널 지오그래픽 야생동물 사진가","type":"A","typeLabel":"예술형","summary":"A · 다큐멘터리 사진","tags":["치타의질주","사자의포효","사바나탐험","야생의순간"]},{"id":151,"title":"네일 아티스트","type":"A","typeLabel":"예술형","summary":"A · 네일 아트","tags":["손톱꽃그림","반짝이큐빅","네일아트","손끝예술"]},{"id":152,"title":"노무법인 임금 산정관","type":"C","typeLabel":"관습형","summary":"C · 노동 행정","tags":[]},{"id":153,"title":"노사 분쟁 조정관","type":"E","typeLabel":"진취형","summary":"E · 노동 협력","tags":[]},{"id":154,"title":"노숙인 자활 지원 상담사","type":"S","typeLabel":"사회형","summary":"S · 노숙인 지원","tags":["다시서기","따뜻한잠자리","새출발지원","희망회복"]},{"id":155,"title":"노이즈 캔슬링 음향 연구원","type":"I","typeLabel":"탐구형","summary":"I · 음향 공학","tags":["소음지우개","반대파동","조용한헤드폰","음향신기술"]},{"id":156,"title":"노인 전문 간호사","type":"S","typeLabel":"사회형","summary":"S · 노인 보건","tags":[]},{"id":157,"title":"노인맞춤돌봄 생활지원사","type":"S","typeLabel":"사회형","summary":"S · 어르신 복지","tags":["생활지원사","어르신돌봄","안부확인","맞춤돌봄"]},{"id":158,"title":"놀이공원 놀이기구 안전 검사관","type":"C","typeLabel":"관습형","summary":"C · 유원시설 안전","tags":["롤러코스터점검","볼트조임","놀이기구안전","무사고"]},{"id":159,"title":"놀이치료사","type":"S","typeLabel":"사회형","summary":"S · 아동 심리","tags":["모래놀이","인형극","마음표현","불안치료"]},{"id":160,"title":"농기계 수리 정비사","type":"R","typeLabel":"실재형","summary":"R · 농기계 유지보수","tags":[]},{"id":161,"title":"농산물품질관리사","type":"E","typeLabel":"진취형","summary":"E · 품질 관리","tags":["농산물검사","품질등급","원산지확인","먹거리안전"]},{"id":162,"title":"뇌 인지 과학자","type":"I","typeLabel":"탐구형","summary":"I · 뇌과학","tags":[]},{"id":163,"title":"뇌-컴퓨터 인터페이스(BCI) 연구원","type":"I","typeLabel":"탐구형","summary":"I · 신경공학","tags":["생각으로조종","뇌파마우스","사이보그기술","미래인터페이스"]},{"id":164,"title":"뉴스 앵커 & 아나운서","type":"E","typeLabel":"진취형","summary":"E · 방송 진행","tags":[]},{"id":165,"title":"니트·뜨개질 공예 작가","type":"A","typeLabel":"예술형","summary":"A · 섬유 공예","tags":[]},{"id":166,"title":"다도 힐링 지도사","type":"S","typeLabel":"사회형","summary":"S · 전통 치유","tags":["차마시기","차분한마음","전통예절","마음수양"]},{"id":167,"title":"다문화가족 지원 전문가","type":"S","typeLabel":"사회형","summary":"S · 다문화 통합","tags":["한국어교실","다문화이해","학교적응","함께하는사회"]},{"id":168,"title":"달·화성 기지 설계 연구원","type":"I","typeLabel":"탐구형","summary":"I · 우주 공학","tags":["화성기지","우주도시","산소만들기","달탐사"]},{"id":169,"title":"대기 환경 연구원","type":"I","typeLabel":"탐구형","summary":"I · 환경 과학","tags":[]},{"id":170,"title":"대장장이(금속공예가)","type":"R","typeLabel":"실재형","summary":"R · 금속 가공","tags":["풀무불","쇠두드리기","망치질","쇠도구"]},{"id":171,"title":"대중교통 운행관리원","type":"C","typeLabel":"관습형","summary":"C · 대중교통 운영","tags":["버스배차","간격유지","시민의발","정시운행"]},{"id":172,"title":"대통령실 비서관","type":"E","typeLabel":"진취형","summary":"E · 국정 보좌","tags":[]},{"id":173,"title":"대형 복합기 렌털 관리 기사","type":"C","typeLabel":"관습형","summary":"C · 사무기기","tags":[]},{"id":174,"title":"대형 축제 총감독","type":"E","typeLabel":"진취형","summary":"E · 이벤트 연출","tags":["현장지휘","축제","스케일","통솔력"]},{"id":175,"title":"댄스 아카데미 원장","type":"E","typeLabel":"진취형","summary":"E · 예술 교육경영","tags":["학원경영","무대기회","댄스팀","인재양성"]},{"id":176,"title":"덤프트럭 운전기사","type":"R","typeLabel":"실재형","summary":"R · 건설 운송","tags":["덤프적재","자갈모래","대형운전","현장배달"]},{"id":177,"title":"데이터베이스 관리자 (DBA)","type":"C","typeLabel":"관습형","summary":"C · 데이터 인프라","tags":["DBA","데이터정리","백업관리","초고속검색"]},{"id":178,"title":"도로 보수원","type":"R","typeLabel":"실재형","summary":"R · 도로 관리","tags":[]},{"id":179,"title":"도로 청소차 운전기사","type":"R","typeLabel":"실재형","summary":"R · 도시 정화","tags":["회전솔차","도로먼지청소","낙엽청소","특수차량"]},{"id":180,"title":"도메인 DNS 관리자","type":"C","typeLabel":"관습형","summary":"C · 인터넷 주소","tags":[]},{"id":181,"title":"도배·장판 시공사","type":"R","typeLabel":"실재형","summary":"R · 실내 인테리어","tags":[]},{"id":182,"title":"도선선 배정 통제관","type":"C","typeLabel":"관습형","summary":"C · 항만 도선","tags":["도선사출동","부두접안","항만도우미","안전조율"]},{"id":183,"title":"도시 양봉 교육사","type":"S","typeLabel":"사회형","summary":"S · 생태 교육","tags":["도시양봉","꿀벌지킴이","생태체험","달콤한꿀"]},{"id":184,"title":"도시교통정보 관제원","type":"C","typeLabel":"관습형","summary":"C · 스마트 교통","tags":["신호연동","교통CCTV","정체해소","안전주행"]},{"id":185,"title":"도시정비·재개발 기획자","type":"E","typeLabel":"진취형","summary":"E · 도시 정비","tags":["도시정비","재개발기획","주거환경개선","도시재생"]},{"id":186,"title":"도심 항공 모빌리티(UAM) 정비사","type":"R","typeLabel":"실재형","summary":"R · 항공 모빌리티","tags":["하늘택시","에어모빌리티","프로펠러","도심비행"]},{"id":187,"title":"도예가(도자기 장인)","type":"R","typeLabel":"실재형","summary":"R · 도자 공예","tags":[]},{"id":188,"title":"도자기 물레 공예가","type":"A","typeLabel":"예술형","summary":"A · 도자 예술","tags":[]},{"id":189,"title":"도트 그래픽(픽셀 아티스트)","type":"A","typeLabel":"예술형","summary":"A · 픽셀 아트","tags":["도트노가다","레트로픽셀","포켓몬감성","한땀한땀점찍기"]},{"id":190,"title":"독극물·약물 분석관","type":"I","typeLabel":"탐구형","summary":"I · 법독물학","tags":["독버섯성분검출","화학시약반응","유해약물분석","안전검사"]},{"id":191,"title":"독립운동가 훈장 서훈 사료조사관","type":"C","typeLabel":"관습형","summary":"C · 보훈 기록","tags":[]},{"id":192,"title":"독서논술 지도사","type":"S","typeLabel":"사회형","summary":"S · 독서 토론","tags":["생각키우기","글쓰기지도","독서토론","논리표현"]},{"id":193,"title":"독서치료사","type":"S","typeLabel":"사회형","summary":"S · 책 치유","tags":[]},{"id":194,"title":"돌잔치 & 가족행사 MC","type":"S","typeLabel":"사회형","summary":"S · 행사 진행","tags":["돌잡이행사","유쾌한진행","가족잔치","축복과웃음"]},{"id":195,"title":"동굴 지형 탐험 연구원","type":"I","typeLabel":"탐구형","summary":"I · 동굴학","tags":["종유석석순","동굴박쥐","석회동굴","지하비밀"]},{"id":196,"title":"동물교감 교육사","type":"S","typeLabel":"사회형","summary":"S · 생명 존중","tags":[]},{"id":197,"title":"동물매개치료사","type":"S","typeLabel":"사회형","summary":"S · 동물 치유","tags":[]},{"id":198,"title":"동물병원 진료 차트 관리사","type":"C","typeLabel":"관습형","summary":"C · 수의 원무","tags":[]},{"id":199,"title":"동물보건사(동물병원 간호사)","type":"S","typeLabel":"사회형","summary":"S · 수의 간호","tags":[]},{"id":200,"title":"동물복지 캠페이너","type":"S","typeLabel":"사회형","summary":"S · 동물 권리","tags":["동물실험반대","자유로운농장","동물권보호","착한소비"]},{"id":201,"title":"동물원 사육사","type":"R","typeLabel":"실재형","summary":"R · 동물 돌봄","tags":[]},{"id":202,"title":"동시 작가","type":"A","typeLabel":"예술형","summary":"A · 아동 시문학","tags":["맑은동시","비오는소리","순수한마음","교과서시"]},{"id":203,"title":"동화 작가","type":"A","typeLabel":"예술형","summary":"A · 아동 문학","tags":[]},{"id":204,"title":"동화책 일러스트레이터","type":"A","typeLabel":"예술형","summary":"A · 출판 미술","tags":["동화책그림","따뜻한색채","상상나라","수채화감성"]},{"id":205,"title":"드라마 시나리오 작가","type":"A","typeLabel":"예술형","summary":"A · 극작","tags":["대본리딩","명대사제조기","엔딩맛집","시청률1위"]},{"id":206,"title":"드러머","type":"A","typeLabel":"예술형","summary":"A · 타악 연주","tags":["스네어드럼","드럼스틱","신나는박자","심장박동비트"]},{"id":207,"title":"드론 레이싱 조종사","type":"R","typeLabel":"실재형","summary":"R · 항공 레저","tags":[]},{"id":208,"title":"드론 앵글 항공 사진작가","type":"A","typeLabel":"예술형","summary":"A · 항공 촬영","tags":[]},{"id":209,"title":"드론 운항관제원","type":"C","typeLabel":"관습형","summary":"C · 드론 관제","tags":["드론허가","비행금지구역","안전고도","공역관리"]},{"id":210,"title":"디자인 향초(캔들) 공예가","type":"A","typeLabel":"예술형","summary":"A · 아로마 아트","tags":["딸기향캔들","소이왁스양초","디저트양초","방안가득향기"]},{"id":211,"title":"디지털 사진 메타데이터 태거","type":"C","typeLabel":"관습형","summary":"C · 사진 아카이브","tags":["사진태그","날짜장소기록","검색편리","보도사진"]},{"id":212,"title":"디지털 유산 상속 정리사","type":"C","typeLabel":"관습형","summary":"C · 디지털 자산","tags":[]},{"id":213,"title":"디지털 포렌식 사이버 수사관","type":"I","typeLabel":"탐구형","summary":"I · 사이버 포렌식","tags":[]},{"id":214,"title":"딸기 스마트팜 농부","type":"R","typeLabel":"실재형","summary":"R · 첨단 농업","tags":["스마트온실","달콤한딸기","물주기자동화","친환경"]},{"id":215,"title":"또래상담 지도교사","type":"S","typeLabel":"사회형","summary":"S · 친구 멘토링","tags":[]},{"id":216,"title":"라디오 방송 기획자","type":"E","typeLabel":"진취형","summary":"E · 방송 연출","tags":[]},{"id":217,"title":"라디오 방송 작가","type":"A","typeLabel":"예술형","summary":"A · 방송 구성","tags":[]},{"id":218,"title":"라디오 PD","type":"E","typeLabel":"진취형","summary":"E · 방송 제작","tags":["라디오방송","프로그램기획","소리콘텐츠","방송제작"]},{"id":219,"title":"라떼아트 바리스타","type":"A","typeLabel":"예술형","summary":"A · 커피 아트","tags":[]},{"id":220,"title":"레스토랑 캡틴(매니저)","type":"S","typeLabel":"사회형","summary":"S · 외식 서비스","tags":["생일축하","패밀리레스토랑","친절한서빙","기분좋은식사"]},{"id":221,"title":"레이싱 드라이버","type":"R","typeLabel":"실재형","summary":"R · 모터스포츠","tags":["카레이싱","서킷주행","스피드","순발력"]},{"id":222,"title":"레저·리조트 마케팅 전문가","type":"E","typeLabel":"진취형","summary":"E · 레저 마케팅","tags":["리조트마케팅","레저영업","VIP고객","품격상담"]},{"id":223,"title":"레진 아트 공예가","type":"A","typeLabel":"예술형","summary":"A · 합성수지 공예","tags":["반짝이키링","영롱한레진","말린꽃팬던트","투명한보석"]},{"id":224,"title":"레크리에이션 지도자","type":"E","typeLabel":"진취형","summary":"E · 여가 지도","tags":["놀이진행","함께어울리기","여가활동","즐거운게임"]},{"id":225,"title":"로봇 영업 전문가","type":"E","typeLabel":"진취형","summary":"E · 기술 영업","tags":["로봇소개","기술상담","제품판매","기업소통"]},{"id":226,"title":"로봇 하드웨어 조립원","type":"R","typeLabel":"실재형","summary":"R · 로봇 공학","tags":[]},{"id":227,"title":"로켓 발사체 조립원","type":"R","typeLabel":"실재형","summary":"R · 항공 우주","tags":[]},{"id":228,"title":"로켓 엔진 연소 연구원","type":"I","typeLabel":"탐구형","summary":"I · 추진 공학","tags":[]},{"id":229,"title":"리츠(REITs) 자산운용가","type":"E","typeLabel":"진취형","summary":"E · 부동산 금융","tags":[]},{"id":230,"title":"마스터링 엔지니어","type":"A","typeLabel":"예술형","summary":"A · 음향 마스터링","tags":["음반최종완성","음압조절","명반사운드","깔끔한마무리"]},{"id":231,"title":"마을 분쟁 조정가(평화 옴부즈만)","type":"S","typeLabel":"사회형","summary":"S · 갈등 중재","tags":[]},{"id":232,"title":"마을활동가","type":"S","typeLabel":"사회형","summary":"S · 지역 공동체","tags":[]},{"id":233,"title":"마이데이터 의료정보 전송 통제관","type":"C","typeLabel":"관습형","summary":"C · 의료 마이데이터","tags":[]},{"id":234,"title":"마켓플레이스 정산 관리자","type":"C","typeLabel":"관습형","summary":"C · 이커머스 정산","tags":[]},{"id":235,"title":"말 관리사(장제사)","type":"R","typeLabel":"실재형","summary":"R · 말 돌봄","tags":["말발굽","편자박기","말돌보기","승마장"]},{"id":236,"title":"메이크업 아티스트","type":"A","typeLabel":"예술형","summary":"A · 뷰티 메이크업","tags":["아이섀도팔레트","화사한변신","연예인메이크업","뷰티살롱"]},{"id":237,"title":"메타버스 가상 부동산 개발자","type":"E","typeLabel":"진취형","summary":"E · 가상 공간 비즈니스","tags":["메타버스빌딩","가상부동산","아바타쇼핑","가상현실"]},{"id":238,"title":"메타버스 가상 월드 건축가","type":"A","typeLabel":"예술형","summary":"A · 메타버스 디자인","tags":["로블록스맵제작","가상놀이터","제페토월드","점프맵만들기"]},{"id":239,"title":"메타버스 콘텐츠 모니터링요원","type":"C","typeLabel":"관습형","summary":"C · 가상세계 규정","tags":[]},{"id":240,"title":"메타버스 패션쇼 총괄 프로듀서","type":"A","typeLabel":"예술형","summary":"A · 가상 패션 연출","tags":[]},{"id":241,"title":"모바일 간편결제 사업기획자","type":"E","typeLabel":"진취형","summary":"E · 핀테크","tags":["간편결제","지갑없는세상","핀테크기획","편리함"]},{"id":242,"title":"모션 캡처 액터 슈트 기사","type":"R","typeLabel":"실재형","summary":"R · 영상 기술","tags":[]},{"id":243,"title":"모자(밀리너리) 디자이너","type":"A","typeLabel":"예술형","summary":"A · 패션 모자","tags":["방울비니모자","멋쟁이중절모","햇빛차단챙","모자스타일링"]},{"id":244,"title":"모터보트 조종사","type":"R","typeLabel":"실재형","summary":"R · 해양 레저","tags":["수상스키","물살가르기","해양레저","속도감"]},{"id":245,"title":"모형 디오라마 제작자","type":"R","typeLabel":"실재형","summary":"R · 특수 제작","tags":[]},{"id":246,"title":"목수(목공 장인)","type":"R","typeLabel":"실재형","summary":"R · 목공 예술","tags":[]},{"id":247,"title":"무대 의상 관리원","type":"R","typeLabel":"실재형","summary":"R · 공연 지원","tags":[]},{"id":248,"title":"무대 장치 제작자","type":"R","typeLabel":"실재형","summary":"R · 공연 무대","tags":["뮤지컬무대","세트제작","성벽만들기","회전무대"]},{"id":249,"title":"무대분장사 (특수가발 제작사)","type":"A","typeLabel":"예술형","summary":"A · 무대 분장","tags":["무대분장","특수가발","캐릭터변신","정교한손길"]},{"id":250,"title":"무술 지도자","type":"E","typeLabel":"진취형","summary":"E · 스포츠 지도","tags":["무술지도","예절교육","호신술","체력훈련"]},{"id":251,"title":"무역 바이어","type":"E","typeLabel":"진취형","summary":"E · 무역","tags":[]},{"id":252,"title":"무역사무원","type":"E","typeLabel":"진취형","summary":"E · 무역","tags":["수출입","무역계약","무역서류","국제거래"]},{"id":253,"title":"무용 동작 심리 치료사","type":"A","typeLabel":"예술형","summary":"A · 예술 치료","tags":[]},{"id":254,"title":"무인 청소 로봇 관리원","type":"R","typeLabel":"실재형","summary":"R · 도시 관리","tags":[]},{"id":255,"title":"무인경비 출동요원","type":"R","typeLabel":"실재형","summary":"R · 시설 경비","tags":[]},{"id":256,"title":"무인항공기(드론) 공학연구원","type":"I","typeLabel":"탐구형","summary":"I · 항공 우주","tags":[]},{"id":257,"title":"문구·팬시 캐릭터 디자이너","type":"A","typeLabel":"예술형","summary":"A · 팬시 디자인","tags":[]},{"id":258,"title":"문서수발 사무원","type":"C","typeLabel":"관습형","summary":"C · 문서 관리","tags":[]},{"id":259,"title":"문자 통역사(속기사)","type":"S","typeLabel":"사회형","summary":"S · 실시간 자막","tags":["실시간속기","문자자막","배리어프리","강의통역"]},{"id":260,"title":"문화관광해설사","type":"S","typeLabel":"사회형","summary":"S · 역사 관광","tags":["궁궐투어","역사스토리","경복궁해설","문화재탐방"]},{"id":261,"title":"문화교류 기획자","type":"E","typeLabel":"진취형","summary":"E · 국제 교류","tags":[]},{"id":262,"title":"물고기 양식 전문가","type":"R","typeLabel":"실재형","summary":"R · 수산 양식","tags":["가두리양식","물고기밥주기","바다그물","수산물"]},{"id":263,"title":"물류관리사","type":"E","typeLabel":"진취형","summary":"E · 물류","tags":["물류계획","운송관리","보관관리","배송흐름"]},{"id":264,"title":"물류센터 자동 소터 기사","type":"R","typeLabel":"실재형","summary":"R · 자동화 물류","tags":[]},{"id":265,"title":"물류센터 자동화설비 운용원","type":"C","typeLabel":"관습형","summary":"C · 물류 허브","tags":[]},{"id":266,"title":"물리치료사","type":"S","typeLabel":"사회형","summary":"S · 재활 치료","tags":["재활운동","통증완화","걷기연습","스트레칭"]},{"id":267,"title":"뮤지컬 배우","type":"A","typeLabel":"예술형","summary":"A · 뮤지컬 연기","tags":[]},{"id":268,"title":"뮤지컬 프로듀서","type":"E","typeLabel":"진취형","summary":"E · 공연 제작","tags":[]},{"id":269,"title":"뮤직비디오 감독","type":"A","typeLabel":"예술형","summary":"A · 음악 영상","tags":["아이돌뮤비","화려한영상미","KPOP비주얼","색감맛집"]},{"id":270,"title":"미디어 파사드 아티스트","type":"A","typeLabel":"예술형","summary":"A · 미디어 아트","tags":["빌딩빛축제","경복궁미디어아트","웅장한빛쇼","프로젝션맵핑"]},{"id":271,"title":"미래 과학 트렌드 예측가","type":"I","typeLabel":"탐구형","summary":"I · 미래학","tags":["30년뒤미래세상","타임머신예측","미래발명품","인류의내일"]},{"id":272,"title":"미생물학자","type":"I","typeLabel":"탐구형","summary":"I · 생명 과학","tags":["유산균관찰","효모연구","현미경세상","발효과학"]},{"id":273,"title":"미술 심리 치료사","type":"A","typeLabel":"예술형","summary":"A · 예술 치료","tags":[]},{"id":274,"title":"미술관 도슨트(전시 해설사)","type":"A","typeLabel":"예술형","summary":"A · 전시 해설","tags":[]},{"id":275,"title":"미술관 어린이 교육 큐레이터","type":"A","typeLabel":"예술형","summary":"A · 박물관 교육","tags":[]},{"id":276,"title":"미술관 작품 소장 이력 조사관","type":"C","typeLabel":"관습형","summary":"C · 작품 진위","tags":["소장이력","진품증명","영수증추적","미술역사"]},{"id":277,"title":"미술심리상담사","type":"S","typeLabel":"사회형","summary":"S · 예술 치유","tags":[]},{"id":278,"title":"미술품 경매사","type":"E","typeLabel":"진취형","summary":"E · 아트 옥션","tags":[]},{"id":279,"title":"미술품 과학 감정사","type":"I","typeLabel":"탐구형","summary":"I · 미술 보존 과학","tags":[]},{"id":280,"title":"미슐랭 레스토랑 경영인","type":"E","typeLabel":"진취형","summary":"E · 파인다이닝","tags":[]},{"id":281,"title":"미혼모 자립 지원 코디네이터","type":"S","typeLabel":"사회형","summary":"S · 가족 복지","tags":["엄마와아기","자립기술교육","따뜻한돌봄","가족희망"]},{"id":282,"title":"바닷물 담수화 연구원","type":"I","typeLabel":"탐구형","summary":"I · 수질 공학","tags":[]},{"id":283,"title":"바리스타","type":"R","typeLabel":"실재형","summary":"R · 음료 제조","tags":[]},{"id":284,"title":"바이럴 마케팅 디렉터","type":"E","typeLabel":"진취형","summary":"E · 소셜 마케팅","tags":["입소문","틱톡챌린지","바이럴","화제성"]},{"id":285,"title":"바이올리니스트","type":"A","typeLabel":"예술형","summary":"A · 현악 연주","tags":["바이올린활","현악연주","클래식명곡","독주회"]},{"id":286,"title":"박람회(EXPO) 기획자","type":"E","typeLabel":"진취형","summary":"E · 전시 컨벤션","tags":[]},{"id":287,"title":"박물관 유물관리원 (레지스트라)","type":"C","typeLabel":"관습형","summary":"C · 유물 대장","tags":[]},{"id":288,"title":"박물관 학예연구사(큐레이터)","type":"I","typeLabel":"탐구형","summary":"I · 박물관학","tags":[]},{"id":289,"title":"반려견 미용사","type":"R","typeLabel":"실재형","summary":"R · 반려동물","tags":["댕댕이목욕","가위미용","털관리","강아지사랑"]},{"id":290,"title":"반려견 행동 훈련사","type":"R","typeLabel":"실재형","summary":"R · 반려동물","tags":["칭찬훈련","산책교육","배변훈련","마음읽기"]},{"id":291,"title":"반려동물 물리치료사","type":"S","typeLabel":"사회형","summary":"S · 동물 재활","tags":[]},{"id":292,"title":"반려동물 영양사","type":"S","typeLabel":"사회형","summary":"S · 동물 영양","tags":[]},{"id":293,"title":"반려동물 장례지도사","type":"S","typeLabel":"사회형","summary":"S · 이별 케어","tags":[]},{"id":294,"title":"반려동물 호텔리어","type":"S","typeLabel":"사회형","summary":"S · 동물 호텔","tags":[]},{"id":295,"title":"반려조(앵무새) 케어 전문가","type":"S","typeLabel":"사회형","summary":"S · 조류 케어","tags":["말하는앵무새","반려조케어","깃털건강","새장환경"]},{"id":296,"title":"발레리나·발레리노","type":"A","typeLabel":"예술형","summary":"A · 클래식 무용","tags":["토슈즈","우아한턴","백조의호수","발레동작"]},{"id":297,"title":"밤하늘 은하수 전문 사진가","type":"A","typeLabel":"예술형","summary":"A · 천체 사진","tags":[]},{"id":298,"title":"방과후 미술 강사","type":"S","typeLabel":"사회형","summary":"S · 방과후 교육","tags":[]},{"id":299,"title":"방문 학습지 교사","type":"S","typeLabel":"사회형","summary":"S · 가정 방문 교육","tags":[]},{"id":300,"title":"방문간호사","type":"S","typeLabel":"사회형","summary":"S · 가정 케어","tags":["방문진료","가정간호","찾아가는의료","따뜻한돌봄"]},{"id":301,"title":"방사선사","type":"I","typeLabel":"탐구형","summary":"I · 의료 영상","tags":[]},{"id":302,"title":"방송 영상 아카이브 관리자","type":"C","typeLabel":"관습형","summary":"C · 영상 기록","tags":["디지털변환","과거영상","방송아카이브","영구보존"]},{"id":303,"title":"방송 예능 PD","type":"A","typeLabel":"예술형","summary":"A · 방송 연출","tags":["예능프로그램","웃음폭탄","재미있는게임","방송국PD"]},{"id":304,"title":"방송 카메라 감독","type":"R","typeLabel":"실재형","summary":"R · 영상 제작","tags":[]},{"id":305,"title":"방송 프로듀서 (PD)","type":"E","typeLabel":"진취형","summary":"E · 미디어 연출","tags":[]},{"id":306,"title":"방역 소독원","type":"R","typeLabel":"실재형","summary":"R · 보건 방역","tags":["연막소독","모기잡기","마을방역","해충박멸"]},{"id":307,"title":"배관 설비공","type":"R","typeLabel":"실재형","summary":"R · 건물 설비","tags":["수도파이프","물새는곳잡기","파이프렌치","물길연결"]},{"id":308,"title":"배드민턴 선수","type":"R","typeLabel":"실재형","summary":"R · 라켓 스포츠","tags":["스매시","헤어핀","순발력","라켓플레이"]},{"id":309,"title":"배리어프리 생활환경 평가사","type":"S","typeLabel":"사회형","summary":"S · 무장애 시설","tags":[]},{"id":310,"title":"배리어프리 영화 자막·해설사","type":"S","typeLabel":"사회형","summary":"S · 문화 나눔","tags":[]},{"id":311,"title":"배양육(미래 고기) 연구원","type":"I","typeLabel":"탐구형","summary":"I · 미래 식품","tags":[]},{"id":312,"title":"백신 연구원","type":"I","typeLabel":"탐구형","summary":"I · 바이오 의학","tags":[]},{"id":313,"title":"백업 & 재해복구 엔지니어","type":"C","typeLabel":"관습형","summary":"C · 데이터 보존","tags":["안전백업","재해복구","데이터지킴이","안심보관"]},{"id":314,"title":"백화현상 산호초 복원 생태학자","type":"I","typeLabel":"탐구형","summary":"I · 해양 보전","tags":["산호초살리기","물고기보금자리","바다숲가꾸기","해양보전"]},{"id":315,"title":"버섯 재배 전문가","type":"R","typeLabel":"실재형","summary":"R · 특수 작물","tags":["원목버섯","종균심기","향긋함","버섯수확"]},{"id":316,"title":"법무사","type":"C","typeLabel":"관습형","summary":"C · 등기 업무","tags":[]},{"id":317,"title":"법원공무원 (법원행정직)","type":"C","typeLabel":"관습형","summary":"C · 사법 행정","tags":[]},{"id":318,"title":"법의인류학 뼈 복원 전문가","type":"I","typeLabel":"탐구형","summary":"I · 법의인류학","tags":[]},{"id":319,"title":"베이커리 프랜차이즈 개발자","type":"E","typeLabel":"진취형","summary":"E · 디저트 비즈니스","tags":["빵집오픈","가맹점모집","디저트열풍","상권분석"]},{"id":320,"title":"벤처·엔젤 투자자","type":"E","typeLabel":"진취형","summary":"E · 스타트업 투자","tags":[]},{"id":321,"title":"벼농사 농부","type":"R","typeLabel":"실재형","summary":"R · 전통 농업","tags":["황금들판","벼베기","쌀밥","농사일"]},{"id":322,"title":"벽돌 조적공","type":"R","typeLabel":"실재형","summary":"R · 건축 시공","tags":[]},{"id":323,"title":"변리사 (지식재산권 전문가)","type":"E","typeLabel":"진취형","summary":"E · 특허 법률","tags":[]},{"id":324,"title":"변호사","type":"E","typeLabel":"진취형","summary":"E · 법률 & 변론","tags":[]},{"id":325,"title":"병원 경영자","type":"E","typeLabel":"진취형","summary":"E · 의료 경영","tags":[]},{"id":326,"title":"병원 고객 만족도(CS) 통계원","type":"C","typeLabel":"관습형","summary":"C · 서비스 질","tags":[]},{"id":327,"title":"병원 약제부 재고 관리 약사","type":"C","typeLabel":"관습형","summary":"C · 약품 보관","tags":["약품금고","유통기한관리","마약류대장","비축약품"]},{"id":328,"title":"병원 원무사무원","type":"C","typeLabel":"관습형","summary":"C · 의료 행정","tags":[]},{"id":329,"title":"병원 원무행정원","type":"C","typeLabel":"관습형","summary":"C · 원무 행정","tags":[]},{"id":330,"title":"병원 의무기록사","type":"C","typeLabel":"관습형","summary":"C · 의료 정보","tags":[]},{"id":331,"title":"병원 전산 EMR 관리자","type":"C","typeLabel":"관습형","summary":"C · 의료 전산","tags":["EMR","전자차트","병원네트워크","오류방지"]},{"id":332,"title":"병원학교 교사","type":"S","typeLabel":"사회형","summary":"S · 병원 교육","tags":[]},{"id":333,"title":"보건 교사","type":"S","typeLabel":"사회형","summary":"S · 학교 보건","tags":[]},{"id":334,"title":"보건소 감염병 역학조사 지원관","type":"C","typeLabel":"관습형","summary":"C · 방역 행정","tags":[]},{"id":335,"title":"보건행정사무원","type":"C","typeLabel":"관습형","summary":"C · 감염병 관리","tags":[]},{"id":336,"title":"보드게임 비주얼 일러스트레이터","type":"A","typeLabel":"예술형","summary":"A · 아날로그 아트","tags":["보드게임말판","황금열쇠카드","예쁜보드게임","아기자기일러스트"]},{"id":337,"title":"보드게임 스토리 작가","type":"A","typeLabel":"예술형","summary":"A · 아날로그 게임","tags":["무인도탈출게임","미션카드","보드게임스토리","두근두근퀘스트"]},{"id":338,"title":"보드게임 지도사","type":"S","typeLabel":"사회형","summary":"S · 놀이 교육","tags":[]},{"id":339,"title":"보안문서 관리원","type":"C","typeLabel":"관습형","summary":"C · 보안 관리","tags":["문서보안","정보보호","기밀유지","안전폐기"]},{"id":340,"title":"보육교사","type":"S","typeLabel":"사회형","summary":"S · 영유아 보육","tags":[]},{"id":341,"title":"보일러 설치·수리기사","type":"R","typeLabel":"실재형","summary":"R · 난방 설비","tags":["따뜻한온수","보일러배관","겨울난방","가스점검"]},{"id":342,"title":"보조공학사","type":"S","typeLabel":"사회형","summary":"S · 장애인 보조기기","tags":["휠체어맞춤","보조기구","이동편의","맞춤설계"]},{"id":343,"title":"보컬 레코딩 엔지니어","type":"A","typeLabel":"예술형","summary":"A · 녹음 음향","tags":[]},{"id":344,"title":"보험계리사","type":"C","typeLabel":"관습형","summary":"C · 보험 수리","tags":[]},{"id":345,"title":"보험심사원 (언더라이터)","type":"C","typeLabel":"관습형","summary":"C · 민간 보험","tags":[]},{"id":346,"title":"보험영업 총괄관리자","type":"E","typeLabel":"진취형","summary":"E · 보험 비즈니스","tags":[]},{"id":347,"title":"복리후생 관리원","type":"C","typeLabel":"관습형","summary":"C · 사내 복지","tags":["사내복지","직원행복","복리후생","제도운영"]},{"id":348,"title":"복사기·프린터 수리기사","type":"R","typeLabel":"실재형","summary":"R · 사무기기 유지보수","tags":[]},{"id":349,"title":"복합운송주선인 (국제물류 포워더)","type":"E","typeLabel":"진취형","summary":"E · 복합 운송","tags":[]},{"id":350,"title":"볼링 선수","type":"R","typeLabel":"실재형","summary":"R · 표적 스포츠","tags":["스트라이크","레인스핀","볼링핀","스페어"]},{"id":351,"title":"부동산 권리분석사","type":"C","typeLabel":"관습형","summary":"C · 부동산 조사","tags":[]},{"id":352,"title":"부동산 디벨로퍼 (개발기획자)","type":"E","typeLabel":"진취형","summary":"E · 부동산 개발","tags":[]},{"id":353,"title":"분노조절 코치","type":"S","typeLabel":"사회형","summary":"S · 감정 조절","tags":["감정브레이크","화다스리기","평화로운대화","마음조절"]},{"id":354,"title":"붐 마이크 오퍼레이터","type":"R","typeLabel":"실재형","summary":"R · 음향 수음","tags":[]},{"id":355,"title":"브랜드 마케팅 매니저","type":"E","typeLabel":"진취형","summary":"E · 브랜드 전략","tags":[]},{"id":356,"title":"블록체인 스마트 계약 검증원","type":"C","typeLabel":"관습형","summary":"C · 스마트 컨트랙트","tags":["스마트컨트랙트","코드오류검증","위변조불가","안전한코딩"]},{"id":357,"title":"비행기 날개 공기역학(양력) 설계사","type":"I","typeLabel":"탐구형","summary":"I · 항공역학","tags":[]},{"id":358,"title":"비행기 조종사(파일럿)","type":"R","typeLabel":"실재형","summary":"R · 항공 운송","tags":[]},{"id":359,"title":"빅데이터 분석가","type":"I","typeLabel":"탐구형","summary":"I · 데이터 과학","tags":[]},{"id":360,"title":"빌딩시설 관리사무원","type":"C","typeLabel":"관습형","summary":"C · 빌딩 관리","tags":[]},{"id":361,"title":"사내 복지행정 사무원","type":"C","typeLabel":"관습형","summary":"C · 복리후생","tags":[]},{"id":362,"title":"사내 성희롱·괴롭힘 예방 교육관","type":"C","typeLabel":"관습형","summary":"C · 인권 교육","tags":[]},{"id":363,"title":"사내 소프트웨어 라이선스 관리자","type":"C","typeLabel":"관습형","summary":"C · IT 자산","tags":[]},{"id":364,"title":"사내 취업규칙 관리 노무사","type":"C","typeLabel":"관습형","summary":"C · 인사 규정","tags":[]},{"id":365,"title":"사내 ERP 시스템 관리자","type":"C","typeLabel":"관습형","summary":"C · 기업 전산","tags":[]},{"id":366,"title":"사막화 방지 생태 연구원","type":"I","typeLabel":"탐구형","summary":"I · 지구 환경","tags":["사막에나무심기","황사예방","모래바람방지","푸른지구"]},{"id":367,"title":"사서 교사","type":"S","typeLabel":"사회형","summary":"S · 학교 도서관","tags":[]},{"id":368,"title":"사운드 디자이너","type":"A","typeLabel":"예술형","summary":"A · 음향","tags":["소리제작","음향효과","영화음향","게임음향"]},{"id":369,"title":"사진작가","type":"A","typeLabel":"예술형","summary":"A · 사진 예술","tags":[]},{"id":370,"title":"사회 심리학 연구원","type":"I","typeLabel":"탐구형","summary":"I · 사회 행동학","tags":[]},{"id":371,"title":"사회복지 전담공무원","type":"C","typeLabel":"관습형","summary":"C · 복지 행정","tags":[]},{"id":372,"title":"사회복지사","type":"S","typeLabel":"사회형","summary":"S · 사회 복지","tags":[]},{"id":373,"title":"사회적기업가","type":"E","typeLabel":"진취형","summary":"E · 사회적 경제","tags":[]},{"id":374,"title":"산림치유지도사","type":"S","typeLabel":"사회형","summary":"S · 숲 힐링","tags":[]},{"id":375,"title":"산악구조대원","type":"R","typeLabel":"실재형","summary":"R · 산악 구조","tags":["산악등반","로프구조","자연","용기"]},{"id":376,"title":"산재보험 보상 심사원","type":"C","typeLabel":"관습형","summary":"C · 노동 복지","tags":[]},{"id":377,"title":"상권 분석 전문가","type":"E","typeLabel":"진취형","summary":"E · 상권 리서치","tags":[]},{"id":378,"title":"상담데이터 관리원","type":"C","typeLabel":"관습형","summary":"C · 상담 데이터","tags":["상담데이터","음성보관","데이터관리","정보암호화"]},{"id":379,"title":"상수도 수질검사원","type":"C","typeLabel":"관습형","summary":"C · 수질 환경","tags":[]},{"id":380,"title":"상수도 정수장 관리원","type":"R","typeLabel":"실재형","summary":"R · 수질 관리","tags":["깨끗한수돗물","정수탱크","필터청소","물관리"]},{"id":381,"title":"상처장루 전문간호사","type":"S","typeLabel":"사회형","summary":"S · 피부 상처","tags":["욕창치료","상처드레싱","새살솔솔","전문상처관리"]},{"id":382,"title":"상품 기획자 (MD)","type":"E","typeLabel":"진취형","summary":"E · 유통 & 기획","tags":["트렌드","안목","상품출시","시장분석"]},{"id":383,"title":"샐러드 마스터","type":"R","typeLabel":"실재형","summary":"R · 신선 식품","tags":["신선채소","건강식단","비타민","식감"]},{"id":384,"title":"생분해 친환경 플라스틱 연구원","type":"I","typeLabel":"탐구형","summary":"I · 친환경 소재","tags":["썩는플라스틱","옥수수빨대","지구살리기","친환경발명"]},{"id":385,"title":"생체 모방 초음파 연구원","type":"I","typeLabel":"탐구형","summary":"I · 생체 음향","tags":[]},{"id":386,"title":"생체 신호 음악 변환 아티스트","type":"A","typeLabel":"예술형","summary":"A · 바이오 아트","tags":[]},{"id":387,"title":"생체 인식 데이터 암호화 관리자","type":"C","typeLabel":"관습형","summary":"C · 생체 보안","tags":[]},{"id":388,"title":"생태계 역학조사관","type":"I","typeLabel":"탐구형","summary":"I · 생태 역학","tags":[]},{"id":389,"title":"생태관광기획자","type":"E","typeLabel":"진취형","summary":"E · 관광 기획","tags":[]},{"id":390,"title":"생활스포츠지도사","type":"E","typeLabel":"진취형","summary":"E · 스포츠 지도","tags":["생활체육","운동지도","건강증진","안전운동"]},{"id":391,"title":"생활제품 안전시험원","type":"C","typeLabel":"관습형","summary":"C · 생활 규격","tags":[]},{"id":392,"title":"서커스 아크로바틱 곡예사","type":"A","typeLabel":"예술형","summary":"A · 곡예 공연","tags":[]},{"id":393,"title":"서커스·마술 무대 장비사","type":"R","typeLabel":"실재형","summary":"R · 공연 기믹","tags":[]},{"id":394,"title":"서핑 강사","type":"R","typeLabel":"실재형","summary":"R · 수상 레저","tags":["파도타기","서프보드","바다레저","균형잡기"]},{"id":395,"title":"석공(돌조각 장인)","type":"R","typeLabel":"실재형","summary":"R · 석공예","tags":["돌깎기","정망치","화강암","석탑"]},{"id":396,"title":"선거 전략 컨설턴트","type":"E","typeLabel":"진취형","summary":"E · 선거 캠페인","tags":["선거전략","지지율상승","연설문작성","승리캠페인"]},{"id":397,"title":"선거관리위원회 지도관","type":"C","typeLabel":"관습형","summary":"C · 공정 선거","tags":[]},{"id":398,"title":"선물 큐레이터","type":"S","typeLabel":"사회형","summary":"S · 선물 기획","tags":["맞춤선물","감동포장","정성가득","마음전하기"]},{"id":399,"title":"선물하기 커머스 기획자","type":"E","typeLabel":"진취형","summary":"E · 모바일 커머스","tags":[]},{"id":400,"title":"선박 디젤엔진 정비사","type":"R","typeLabel":"실재형","summary":"R · 선박 수리","tags":[]},{"id":401,"title":"선박운항관리자","type":"E","typeLabel":"진취형","summary":"E · 해운","tags":["선박운항","항해계획","안전관리","운항일정"]},{"id":402,"title":"선반·밀링 가공원","type":"R","typeLabel":"실재형","summary":"R · 정밀 가공","tags":[]},{"id":403,"title":"성문(목소리 지문) 음성 분석관","type":"I","typeLabel":"탐구형","summary":"I · 음성 법과학","tags":[]},{"id":404,"title":"성우","type":"A","typeLabel":"예술형","summary":"A · 음성 연기","tags":[]},{"id":405,"title":"세관 마약 탐지 검색관","type":"C","typeLabel":"관습형","summary":"C · 세관 검색","tags":["엑스레이검색","수하물판독","안전검사","위험물차단"]},{"id":406,"title":"세무사","type":"C","typeLabel":"관습형","summary":"C · 세무 상담","tags":["세금계산","절세도우미","법률준수","영수증정리"]},{"id":407,"title":"세션 연주자 (스튜디오 피아니스트)","type":"A","typeLabel":"예술형","summary":"A · 스튜디오 연주","tags":["세션연주","스튜디오피아노","감미로운화음","음악서포트"]},{"id":408,"title":"세탁기능사 (의류관리전문가)","type":"R","typeLabel":"실재형","summary":"R · 의류 관리","tags":["세탁기능사","의류관리","얼룩제거","친환경세탁"]},{"id":409,"title":"소믈리에","type":"E","typeLabel":"진취형","summary":"E · 음식 서비스","tags":[]},{"id":410,"title":"소방 시설 완비 증명 검사관","type":"C","typeLabel":"관습형","summary":"C · 소방 안전","tags":["스프링클러","비상구확인","소방필증","화재예방"]},{"id":411,"title":"소방관","type":"R","typeLabel":"실재형","summary":"R · 공공 안전","tags":["불끄기","생명구조","용기","출동"]},{"id":412,"title":"소방안전 교육관","type":"S","typeLabel":"사회형","summary":"S · 시민 안전","tags":[]},{"id":413,"title":"소방헬기 조종사","type":"R","typeLabel":"실재형","summary":"R · 항공 구조","tags":[]},{"id":414,"title":"소비자 권익 보호관","type":"S","typeLabel":"사회형","summary":"S · 소비자 보호","tags":[]},{"id":415,"title":"소비자 분쟁 조정위원","type":"E","typeLabel":"진취형","summary":"E · 권익 보호","tags":[]},{"id":416,"title":"소아과 전문 간호사","type":"S","typeLabel":"사회형","summary":"S · 아동 간호","tags":["달래기장인","어린이치료","비타민사탕","안심간호"]},{"id":417,"title":"소아청소년과 의사","type":"I","typeLabel":"탐구형","summary":"I · 의료 건강","tags":[]},{"id":418,"title":"소프트웨어 프로그래머","type":"I","typeLabel":"탐구형","summary":"I · 컴퓨터 공학","tags":[]},{"id":419,"title":"소프트웨어 QA 테스터","type":"C","typeLabel":"관습형","summary":"C · 품질 검증","tags":[]},{"id":420,"title":"손해사정사","type":"E","typeLabel":"진취형","summary":"E · 보험 손해 조사","tags":["사고조사","피해확인","보험금","공정한판단"]},{"id":421,"title":"쇄빙선 항해사","type":"R","typeLabel":"실재형","summary":"R · 특수 항해","tags":[]},{"id":422,"title":"쇼윈도 VMD(비주얼 머천다이저)","type":"A","typeLabel":"예술형","summary":"A · 디스플레이 디자인","tags":[]},{"id":423,"title":"쇼콜라티에","type":"R","typeLabel":"실재형","summary":"R · 디저트 공예","tags":[]},{"id":424,"title":"쇼호스트","type":"E","typeLabel":"진취형","summary":"E · 라이브 커머스","tags":[]},{"id":425,"title":"숏폼(릴스·쇼츠) 콘텐츠 기획자","type":"A","typeLabel":"예술형","summary":"A · 숏폼 미디어","tags":[]},{"id":426,"title":"수공예 인형 디자이너","type":"A","typeLabel":"예술형","summary":"A · 인형 공예","tags":[]},{"id":427,"title":"수능 성적 처리 전산원","type":"C","typeLabel":"관습형","summary":"C · 평가 통계","tags":["OMR채점","수능성적표","표준점수","공정채점"]},{"id":428,"title":"수료증 및 자격증 발급 관리사","type":"C","typeLabel":"관습형","summary":"C · 자격 행정","tags":[]},{"id":429,"title":"수면 수면파 연구원","type":"I","typeLabel":"탐구형","summary":"I · 수면 의학","tags":["꿈의비밀","렘수면","꿀잠연구","뇌파그래프"]},{"id":430,"title":"수목관리원 (아보리스트)","type":"R","typeLabel":"실재형","summary":"R · 도시 녹지","tags":["아보리스트","수목관리","가로수정돈","푸른숲가꾸기"]},{"id":431,"title":"수목의사(나무 의사)","type":"I","typeLabel":"탐구형","summary":"I · 식물 보호","tags":[]},{"id":432,"title":"수산물 경매 참가인","type":"E","typeLabel":"진취형","summary":"E · 수산 유통","tags":[]},{"id":433,"title":"수상안전요원","type":"R","typeLabel":"실재형","summary":"R · 수상 안전","tags":["물놀이안전","인명구조","수영","안전관리"]},{"id":434,"title":"수술실 소독 멸균 관리자","type":"C","typeLabel":"관습형","summary":"C · 병원 위생","tags":[]},{"id":435,"title":"수술실 전담 간호사","type":"S","typeLabel":"사회형","summary":"S · 수술 지원","tags":[]},{"id":436,"title":"수어 통역사","type":"S","typeLabel":"사회형","summary":"S · 청각 지원","tags":[]},{"id":437,"title":"수영 강사","type":"E","typeLabel":"진취형","summary":"E · 스포츠 지도","tags":[]},{"id":438,"title":"수영 선수","type":"R","typeLabel":"실재형","summary":"R · 기록 스포츠","tags":["물살가르기","자유형","잠영","지구력"]},{"id":439,"title":"수의사","type":"I","typeLabel":"탐구형","summary":"I · 동물 의료","tags":[]},{"id":440,"title":"수제 천연비누 디자이너","type":"A","typeLabel":"예술형","summary":"A · 비누 공예","tags":[]},{"id":441,"title":"수중 음파 생태 탐사원","type":"I","typeLabel":"탐구형","summary":"I · 수중 음향","tags":["바닷속소리녹음","딱총새우소리","해중음향","바다청음"]},{"id":442,"title":"수중 전문 사진작가","type":"A","typeLabel":"예술형","summary":"A · 수중 사진","tags":["돌고래수영","수중카메라","산호초바다","에메랄드빛"]},{"id":443,"title":"수중 탐사 드론 조종사","type":"R","typeLabel":"실재형","summary":"R · 해양 탐사","tags":["무인잠수정","해저탐험","수중카메라","바닷속"]},{"id":444,"title":"수직농장 채소 재배원","type":"R","typeLabel":"실재형","summary":"R · 미래 농업","tags":["수경재배","빌딩농장","LED식물공장","무농약"]},{"id":445,"title":"수출 화물 검수원","type":"C","typeLabel":"관습형","summary":"C · 무역 검수","tags":["개수체크","일련번호","봉인씰","무역검수"]},{"id":446,"title":"수출입 요건 확인 심사원","type":"C","typeLabel":"관습형","summary":"C · 무역 검역","tags":[]},{"id":447,"title":"수출입 통관 사무원","type":"E","typeLabel":"진취형","summary":"E · 무역","tags":["통관서류","세관절차","수출입","규정확인"]},{"id":448,"title":"수학자","type":"I","typeLabel":"탐구형","summary":"I · 순수 수학","tags":[]},{"id":449,"title":"순수 회화 화가","type":"A","typeLabel":"예술형","summary":"A · 순수 미술","tags":["캔버스유화","화가선생님","물감팔레트","개인전시회"]},{"id":450,"title":"숲 가꾸기(임업) 기사","type":"R","typeLabel":"실재형","summary":"R · 산림 관리","tags":[]},{"id":451,"title":"숲해설가","type":"S","typeLabel":"사회형","summary":"S · 자연 안내","tags":[]},{"id":452,"title":"슈가크래프트 아티스트 (설탕공예가)","type":"A","typeLabel":"예술형","summary":"A · 슈가 아트","tags":["설탕공예","슈가아트","달콤한예술","디저트조형"]},{"id":453,"title":"스마트 돔 하우스 제작자","type":"R","typeLabel":"실재형","summary":"R · 특수 건축","tags":["글램핑돔","조립식하우스","캠핑장비","빠른설치"]},{"id":454,"title":"스마트 무인 방제 드론 조종사","type":"R","typeLabel":"실재형","summary":"R · 농업 기술","tags":[]},{"id":455,"title":"스마트 의수·의족 보조공학사","type":"R","typeLabel":"실재형","summary":"R · 의료 기기","tags":[]},{"id":456,"title":"스마트 주차관제 운영원","type":"C","typeLabel":"관습형","summary":"C · 주차 관제","tags":["주차유도","빈자리센서","차량번호인식","정확한요금"]},{"id":457,"title":"스마트 콘택트렌즈 연구원","type":"I","typeLabel":"탐구형","summary":"I · 나노 바이오","tags":[]},{"id":458,"title":"스마트 LED 감성 조명 연구원","type":"I","typeLabel":"탐구형","summary":"I · 광원 공학","tags":[]},{"id":459,"title":"스마트물류 솔루션 컨설턴트","type":"E","typeLabel":"진취형","summary":"E · 스마트 물류","tags":[]},{"id":460,"title":"스마트물류 풀필먼트 관리자","type":"E","typeLabel":"진취형","summary":"E · 스마트 물류센터","tags":["풀필먼트","자동화물류","로봇물류","물류운영"]},{"id":461,"title":"스마트폰 과의존 상담사","type":"S","typeLabel":"사회형","summary":"S · 미디어 예방","tags":[]},{"id":462,"title":"스마트폰 수리 기사","type":"R","typeLabel":"실재형","summary":"R · 전자기기 AS","tags":[]},{"id":463,"title":"스마트폰 앱 개발자","type":"I","typeLabel":"탐구형","summary":"I · 모바일 소프트웨어","tags":[]},{"id":464,"title":"스케이트보더","type":"R","typeLabel":"실재형","summary":"R · 익스트림 스포츠","tags":[]},{"id":465,"title":"스쿨존 교통안전지도사","type":"S","typeLabel":"사회형","summary":"S · 학교 안전","tags":[]},{"id":466,"title":"스키 강사","type":"R","typeLabel":"실재형","summary":"R · 동계 스포츠","tags":["스노우스키","눈밭활강","체중이동","안전스키"]},{"id":467,"title":"스타트업 창업가","type":"E","typeLabel":"진취형","summary":"E · 창업 & 벤처","tags":[]},{"id":468,"title":"스탠드업 코미디언","type":"A","typeLabel":"예술형","summary":"A · 희극 공연","tags":[]},{"id":469,"title":"스테인드글라스(유리 공예) 작가","type":"A","typeLabel":"예술형","summary":"A · 유리 조형","tags":[]},{"id":470,"title":"스텔스 전투기 전파 흡수 설계원","type":"I","typeLabel":"탐구형","summary":"I · 전자전 공학","tags":[]},{"id":471,"title":"스톱모션 애니메이터","type":"A","typeLabel":"예술형","summary":"A · 특수 영상","tags":[]},{"id":472,"title":"스트리트 댄서(비보이)","type":"A","typeLabel":"예술형","summary":"A · 브레이크댄스","tags":["윈드밀턴","헤드스핀","비보잉배틀","올림픽종목"]},{"id":473,"title":"스파 테라피스트 (스파 매니저)","type":"E","typeLabel":"진취형","summary":"E · 웰니스 사업","tags":["스파테라피","웰니스케어","아로마힐링","피로회복"]},{"id":474,"title":"스포츠 구단 운영관리자 (스포츠 디렉터)","type":"E","typeLabel":"진취형","summary":"E · 스포츠 구단","tags":["구단운영","스포츠디렉터","선수영입","팀경영"]},{"id":475,"title":"스포츠 시설 관리자","type":"E","typeLabel":"진취형","summary":"E · 스포츠 경영","tags":[]},{"id":476,"title":"스포츠 에이전트","type":"E","typeLabel":"진취형","summary":"E · 스포츠 비즈니스","tags":[]},{"id":477,"title":"스포츠 전문 캐스터","type":"E","typeLabel":"진취형","summary":"E · 스포츠 중계","tags":[]},{"id":478,"title":"스포츠 클라이머","type":"R","typeLabel":"실재형","summary":"R · 산악 스포츠","tags":[]},{"id":479,"title":"스포츠마케터","type":"E","typeLabel":"진취형","summary":"E · 스포츠 비즈니스","tags":[]},{"id":480,"title":"슬픔 치유(애도) 상담사","type":"S","typeLabel":"사회형","summary":"S · 상실 케어","tags":["펫로스증후군","애도상담","슬픔달래기","마음추스림"]},{"id":481,"title":"시각(CI·BI) 디자이너","type":"A","typeLabel":"예술형","summary":"A · 시각 디자인","tags":[]},{"id":482,"title":"시각재활 지도사","type":"S","typeLabel":"사회형","summary":"S · 시각 지원","tags":["점자교육","흰지팡이","보행훈련","시각장애지원"]},{"id":483,"title":"시내버스 운전기사","type":"R","typeLabel":"실재형","summary":"R · 대중 교통","tags":[]},{"id":484,"title":"시선 추적(아이 트래커) 연구원","type":"I","typeLabel":"탐구형","summary":"I · 사용자 경험","tags":[]},{"id":485,"title":"시설보안 관리원","type":"C","typeLabel":"관습형","summary":"C · 물리 보안","tags":["시설보안","출입통제","마스터키","보안구역"]},{"id":486,"title":"시장 / 구청장","type":"E","typeLabel":"진취형","summary":"E · 지방 자치","tags":[]},{"id":487,"title":"시장 조사 컨설턴트","type":"E","typeLabel":"진취형","summary":"E · 시장 분석","tags":[]},{"id":488,"title":"시트콤 코미디 대본 작가","type":"A","typeLabel":"예술형","summary":"A · 방송 예능 극작","tags":[]},{"id":489,"title":"식물학자","type":"I","typeLabel":"탐구형","summary":"I · 식물 분류학","tags":["들꽃채집","잎맥관찰","식물도감","꽃가루연구"]},{"id":490,"title":"식육처리기능사","type":"R","typeLabel":"실재형","summary":"R · 식육 가공","tags":[]},{"id":491,"title":"식품 관능 평가사(플레이버리스트)","type":"I","typeLabel":"탐구형","summary":"I · 조향 식품","tags":["딸기향배합","맛테스트","황금비율","후각미각"]},{"id":492,"title":"식품 마케터","type":"E","typeLabel":"진취형","summary":"E · 마케팅","tags":[]},{"id":493,"title":"식품 잔류농약 검사원","type":"I","typeLabel":"탐구형","summary":"I · 식품 안전","tags":[]},{"id":494,"title":"식품 회사 경영자","type":"E","typeLabel":"진취형","summary":"E · 식품 경영","tags":[]},{"id":495,"title":"식품물성 연구원","type":"I","typeLabel":"탐구형","summary":"I · 식품 공학","tags":[]},{"id":496,"title":"식품성분 분석원","type":"C","typeLabel":"관습형","summary":"C · 식품 분석","tags":["식품분석","진위판별","성분분석","안전먹거리"]},{"id":497,"title":"식품위생감시원","type":"C","typeLabel":"관습형","summary":"C · 식품 안전","tags":[]},{"id":498,"title":"신경과 의사","type":"I","typeLabel":"탐구형","summary":"I · 뇌신경 의료","tags":[]},{"id":499,"title":"신생아실 전담 간호사","type":"S","typeLabel":"사회형","summary":"S · 영아 케어","tags":["신생아케어","체온유지","분유수유","천사돌봄"]},{"id":500,"title":"신용평가사 평가역","type":"E","typeLabel":"진취형","summary":"E · 신용 등급","tags":[]},{"id":501,"title":"신품종 과일 육종 연구원","type":"I","typeLabel":"탐구형","summary":"I · 농업 생명","tags":[]},{"id":502,"title":"실내 인테리어 디자이너","type":"A","typeLabel":"예술형","summary":"A · 공간 디자인","tags":[]},{"id":503,"title":"실내 조경 시공사","type":"R","typeLabel":"실재형","summary":"R · 조경 인테리어","tags":[]},{"id":504,"title":"아동 놀이지도사","type":"E","typeLabel":"진취형","summary":"E · 놀이 지도","tags":[]},{"id":505,"title":"아동 발달 언어 연구원","type":"I","typeLabel":"탐구형","summary":"I · 발달 심리학","tags":[]},{"id":506,"title":"아동보호 전문요원","type":"S","typeLabel":"사회형","summary":"S · 아동 권리","tags":[]},{"id":507,"title":"아이돌봄 서비스 전문가","type":"S","typeLabel":"사회형","summary":"S · 가정 육아","tags":[]},{"id":508,"title":"아이웨어(안경) 디자이너","type":"A","typeLabel":"예술형","summary":"A · 패션 소품","tags":[]},{"id":509,"title":"아쿠아리스트","type":"R","typeLabel":"실재형","summary":"R · 해양 동물","tags":[]},{"id":510,"title":"아파트 관리사무원","type":"C","typeLabel":"관습형","summary":"C · 주거 관리","tags":[]},{"id":511,"title":"안경 가공·조제가공사","type":"R","typeLabel":"실재형","summary":"R · 광학 보조","tags":[]},{"id":512,"title":"안과 의사","type":"I","typeLabel":"탐구형","summary":"I · 시각 의료","tags":["시력검사","눈치료","안경처방","맑은눈"]},{"id":513,"title":"안내견 훈련사","type":"S","typeLabel":"사회형","summary":"S · 시각장애인 파트너","tags":["시각장애인안내견","리트리버","신호등기다리기","충직한친구"]},{"id":514,"title":"안전관리자","type":"E","typeLabel":"진취형","summary":"E · 안전","tags":[]},{"id":515,"title":"안전보호구 시험평가원","type":"C","typeLabel":"관습형","summary":"C · 보호구 인증","tags":["안전모인증","머리보호","충격흡수율","보호구인증"]},{"id":516,"title":"암호학자","type":"I","typeLabel":"탐구형","summary":"I · 정보 보안","tags":["비밀암호","자물쇠공식","해킹방지","수학암호"]},{"id":517,"title":"암흑물질 연구원","type":"I","typeLabel":"탐구형","summary":"I · 우주 물리학","tags":[]},{"id":518,"title":"애널리스트 (기업 분석가)","type":"E","typeLabel":"진취형","summary":"E · 증권 리서치","tags":[]},{"id":519,"title":"애니메이션 2D 원화가","type":"A","typeLabel":"예술형","summary":"A · 애니메이션","tags":[]},{"id":520,"title":"애니메이션 감독","type":"A","typeLabel":"예술형","summary":"A · 애니메이션 연출","tags":["애니메이션영화","꿈과희망","극장판만화","스토리보드"]},{"id":521,"title":"야생동물 구조치료사","type":"R","typeLabel":"실재형","summary":"R · 동물 구조","tags":["야생동물","자연치유","동물치료","숲방생"]},{"id":522,"title":"야생동물 재활관리사","type":"S","typeLabel":"사회형","summary":"S · 야생동물 구조","tags":[]},{"id":523,"title":"야생생물 보호활동가","type":"S","typeLabel":"사회형","summary":"S · 생태 보존","tags":["야생생물보호","생태계지킴이","천연기념물","서식지보존"]},{"id":524,"title":"야외 중계차 방송 엔지니어","type":"R","typeLabel":"실재형","summary":"R · 방송 송출","tags":[]},{"id":525,"title":"약사","type":"I","typeLabel":"탐구형","summary":"I · 약학 조제","tags":[]},{"id":526,"title":"약초 채취사(심마니)","type":"R","typeLabel":"실재형","summary":"R · 임산물 채취","tags":[]},{"id":527,"title":"양궁 선수","type":"R","typeLabel":"실재형","summary":"R · 표적 스포츠","tags":["활시위","과녁명중","집중력","텐포인트"]},{"id":528,"title":"양봉 전문가 (양봉농업인)","type":"R","typeLabel":"실재형","summary":"R · 특수 농업","tags":[]},{"id":529,"title":"양서·파충류 연구원","type":"I","typeLabel":"탐구형","summary":"I · 생물 다양성","tags":["도롱뇽알","개구리울음소리","지표생물","습지탐사"]},{"id":530,"title":"양심적 기업윤리 감사관","type":"S","typeLabel":"사회형","summary":"S · 기업 윤리","tags":[]},{"id":531,"title":"양자컴퓨터 큐비트 물리학자","type":"I","typeLabel":"탐구형","summary":"I · 양자 정보","tags":[]},{"id":532,"title":"어르신 일자리 코디네이터","type":"S","typeLabel":"사회형","summary":"S · 노인 일자리","tags":[]},{"id":533,"title":"어린이 과학 교실 강사","type":"S","typeLabel":"사회형","summary":"S · 과학교육","tags":[]},{"id":534,"title":"어린이 교통안전 지도사","type":"S","typeLabel":"사회형","summary":"S · 교통 안전","tags":[]},{"id":535,"title":"어린이 그림책 기획 편집자","type":"A","typeLabel":"예술형","summary":"A · 출판 기획","tags":[]},{"id":536,"title":"어린이 도슨트(미술관 안내자)","type":"S","typeLabel":"사회형","summary":"S · 예술 해설","tags":[]},{"id":537,"title":"어린이 동요 작곡가","type":"A","typeLabel":"예술형","summary":"A · 어린이 음악","tags":[]},{"id":538,"title":"어린이 뮤지컬 극작가","type":"A","typeLabel":"예술형","summary":"A · 아동 극본","tags":[]},{"id":539,"title":"어린이 미술 창의력 교사","type":"A","typeLabel":"예술형","summary":"A · 미술 교육","tags":[]},{"id":540,"title":"어린이 박물관 교육사","type":"S","typeLabel":"사회형","summary":"S · 체험 교육","tags":[]},{"id":541,"title":"어린이 연극 놀이 지도사","type":"S","typeLabel":"사회형","summary":"S · 표현 놀이","tags":[]},{"id":542,"title":"어린이 영어캠프 지도사","type":"S","typeLabel":"사회형","summary":"S · 어학 연수","tags":["영어캠프","생활지도","홈시크달래기","글로벌친구"]},{"id":543,"title":"어린이 장난감 안전 KC검사원","type":"C","typeLabel":"관습형","summary":"C · 완구 안전","tags":[]},{"id":544,"title":"어린이 재활 트레이너","type":"S","typeLabel":"사회형","summary":"S · 소아 재활","tags":["소아재활","짐볼놀이","신체발달","걸음마훈련"]},{"id":545,"title":"어린이 체육 지도자","type":"S","typeLabel":"사회형","summary":"S · 신체 활동","tags":["성장운동","줄넘기왕","자신감쑥쑥","신체놀이"]},{"id":546,"title":"어린이 통학버스 기사","type":"R","typeLabel":"실재형","summary":"R · 학생 운송","tags":["노란버스","어린이안전","정류장체크","안전벨트"]},{"id":547,"title":"어린이 통학차량 안전지도사","type":"S","typeLabel":"사회형","summary":"S · 통학 안전","tags":[]},{"id":548,"title":"어린이 학습만화 작가","type":"A","typeLabel":"예술형","summary":"A · 교육 만화","tags":["학습만화","웃긴표정","상식만화","재미있는모험"]},{"id":549,"title":"어린이 합창단 지휘자","type":"S","typeLabel":"사회형","summary":"S · 음악 지도","tags":["합창지도","화음맞추기","맑은목소리","음악공연"]},{"id":550,"title":"어린이 흙 놀이 도예 강사","type":"A","typeLabel":"예술형","summary":"A · 공예 교육","tags":[]},{"id":551,"title":"어쿠스틱 통기타 싱어송라이터","type":"A","typeLabel":"예술형","summary":"A · 포크 음악","tags":["통기타선율","나만의노래","감성포크","진솔한이야기"]},{"id":552,"title":"언어재활사(언어치료사)","type":"S","typeLabel":"사회형","summary":"S · 발음 교정","tags":[]},{"id":553,"title":"언어학자","type":"I","typeLabel":"탐구형","summary":"I · 언어 과학","tags":[]},{"id":554,"title":"에너지 컨설턴트","type":"E","typeLabel":"진취형","summary":"E · 에너지","tags":[]},{"id":555,"title":"에어컨 설치·수리기사","type":"R","typeLabel":"실재형","summary":"R · 공조 설비","tags":["시원한바람","에어컨배관","가스충전","실외기"]},{"id":556,"title":"엘리베이터 설치·수리기사","type":"R","typeLabel":"실재형","summary":"R · 승강기 유지보수","tags":["엘리베이터","승강기점검","와이어로프","안전운행"]},{"id":557,"title":"여객선 선장","type":"R","typeLabel":"실재형","summary":"R · 해양 운송","tags":["큰배조종","바다항해","선박지휘","항구"]},{"id":558,"title":"여객선 승선 인원 점검원","type":"C","typeLabel":"관습형","summary":"C · 해양 안전","tags":[]},{"id":559,"title":"여론조사 전문가","type":"E","typeLabel":"진취형","summary":"E · 조사 분석","tags":[]},{"id":560,"title":"여행 크리에이터","type":"A","typeLabel":"예술형","summary":"A · 여행 미디어","tags":[]},{"id":561,"title":"여행사 대표","type":"E","typeLabel":"진취형","summary":"E · 관광 비즈니스","tags":[]},{"id":562,"title":"역사 팩션 소설가","type":"A","typeLabel":"예술형","summary":"A · 역사 소설","tags":[]},{"id":563,"title":"역사마을 전통체험 지도사","type":"S","typeLabel":"사회형","summary":"S · 전통 문화","tags":[]},{"id":564,"title":"역사학자","type":"I","typeLabel":"탐구형","summary":"I · 역사학","tags":[]},{"id":565,"title":"연극 놀이 지도사","type":"A","typeLabel":"예술형","summary":"A · 연극 교육","tags":[]},{"id":566,"title":"연극심리상담사","type":"S","typeLabel":"사회형","summary":"S · 심리극","tags":[]},{"id":567,"title":"연말정산 전문 상담사","type":"C","typeLabel":"관습형","summary":"C · 세무 정산","tags":[]},{"id":568,"title":"연예인 매니저","type":"E","typeLabel":"진취형","summary":"E · 연예 기획","tags":["일정관리","활동지원","연예기획","소통"]},{"id":569,"title":"열쇠·도어록 시공기사","type":"R","typeLabel":"실재형","summary":"R · 보안 설비","tags":[]},{"id":570,"title":"영상 편집자","type":"A","typeLabel":"예술형","summary":"A · 영상 편집","tags":[]},{"id":571,"title":"영양 교사","type":"S","typeLabel":"사회형","summary":"S · 학교 급식","tags":["급식시간","영양식단","골고루먹기","식생활안전"]},{"id":572,"title":"영양사","type":"C","typeLabel":"관습형","summary":"C · 급식 관리","tags":[]},{"id":573,"title":"영유아 긴급구호 상담사","type":"S","typeLabel":"사회형","summary":"S · 생명 지킴","tags":[]},{"id":574,"title":"영장류(유인원) 행동 연구원","type":"I","typeLabel":"탐구형","summary":"I · 동물 생태","tags":["침팬지도구사용","고릴라가족","동물마음","정글관찰"]},{"id":575,"title":"영화 3D 컴퓨터 그래픽(VFX) 아티스트","type":"A","typeLabel":"예술형","summary":"A · 시각 효과","tags":[]},{"id":576,"title":"영화 제작자","type":"E","typeLabel":"진취형","summary":"E · 영화 비즈니스","tags":[]},{"id":577,"title":"영화 촬영 그립(장비) 기사","type":"R","typeLabel":"실재형","summary":"R · 영화 제작","tags":[]},{"id":578,"title":"영화 특수분장사","type":"A","typeLabel":"예술형","summary":"A · 특수 분장","tags":["좀비분장","가짜상처만들기","마법사수염","영화분장실"]},{"id":579,"title":"영화·드라마 배우","type":"A","typeLabel":"예술형","summary":"A · 영상 연기","tags":[]},{"id":580,"title":"영화감독","type":"A","typeLabel":"예술형","summary":"A · 영상 연출","tags":[]},{"id":581,"title":"예인선 조종사","type":"R","typeLabel":"실재형","summary":"R · 항만 운항","tags":[]},{"id":582,"title":"오디오북 내레이터 작가","type":"A","typeLabel":"예술형","summary":"A · 오디오 콘텐츠","tags":[]},{"id":583,"title":"오락실 아케이드기기 수리기사","type":"R","typeLabel":"실재형","summary":"R · 엔터 장비","tags":[]},{"id":584,"title":"오케스트라 지휘자","type":"A","typeLabel":"예술형","summary":"A · 관현악 지휘","tags":["지휘봉","오케스트라","하모니조율","마에스트로"]},{"id":585,"title":"오토바이 퀵배달원","type":"R","typeLabel":"실재형","summary":"R · 도심 물류","tags":[]},{"id":586,"title":"오페라 프리마돈나","type":"A","typeLabel":"예술형","summary":"A · 성악","tags":[]},{"id":587,"title":"오픈소스 라이선스 검증원","type":"C","typeLabel":"관습형","summary":"C · 소프트웨어 라이선스","tags":[]},{"id":588,"title":"오픈소스 소프트웨어 기여가","type":"I","typeLabel":"탐구형","summary":"I · 소프트웨어 공유","tags":[]},{"id":589,"title":"온라인 소비자보호 모니터링요원","type":"C","typeLabel":"관습형","summary":"C · 소비자 데이터","tags":[]},{"id":590,"title":"온라인 쇼핑몰 운영자","type":"E","typeLabel":"진취형","summary":"E · 전자상거래","tags":["온라인판매","상품소개","주문관리","배송관리"]},{"id":591,"title":"온라인 플랫폼 제휴영업 전문가","type":"E","typeLabel":"진취형","summary":"E · 플랫폼 비즈니스","tags":["플랫폼제휴","제휴영업","상생협력","가맹입점"]},{"id":592,"title":"완구 디자이너 겸 기획자","type":"E","typeLabel":"진취형","summary":"E · 완구 기획","tags":[]},{"id":593,"title":"외계 행성 탐사 연구원","type":"I","typeLabel":"탐구형","summary":"I · 우주 탐사","tags":["외계행성","제2의지구","우주탐사","외계생명체"]},{"id":594,"title":"외교관","type":"E","typeLabel":"진취형","summary":"E · 국제 외교","tags":[]},{"id":595,"title":"외국 동화·문학 번역가","type":"A","typeLabel":"예술형","summary":"A · 문학 번역","tags":[]},{"id":596,"title":"외벽 유리 청소원","type":"R","typeLabel":"실재형","summary":"R · 고공 청소","tags":[]},{"id":597,"title":"외식업 경영자","type":"E","typeLabel":"진취형","summary":"E · 외식 경영","tags":[]},{"id":598,"title":"외환 딜러","type":"E","typeLabel":"진취형","summary":"E · 외환 거래","tags":["외환시장","환율차익","순발력","딜링룸"]},{"id":599,"title":"요가 테라피스트","type":"S","typeLabel":"사회형","summary":"S · 신체 치유","tags":["바른자세","요가스트레칭","호흡치유","긴장이완"]},{"id":600,"title":"요리사(셰프)","type":"R","typeLabel":"실재형","summary":"R · 식품 조리","tags":["맛있는요리","주방","손맛","식재료"]},{"id":601,"title":"요양보호사","type":"S","typeLabel":"사회형","summary":"S · 어르신 돌봄","tags":[]},{"id":602,"title":"용접 기술자","type":"R","typeLabel":"실재형","summary":"R · 금속 접합","tags":["용접불꽃","보호면","철판접합","조선소"]},{"id":603,"title":"우드 카빙(목공 조각가)","type":"A","typeLabel":"예술형","summary":"A · 목조각","tags":[]},{"id":604,"title":"우주 관광 사업 기획자","type":"E","typeLabel":"진취형","summary":"E · 뉴스페이스 비즈니스","tags":[]},{"id":605,"title":"우주 날씨 예보관","type":"I","typeLabel":"탐구형","summary":"I · 태양 물리학","tags":[]},{"id":606,"title":"우주 식품(우주 도시락) 연구원","type":"I","typeLabel":"탐구형","summary":"I · 특수 식품","tags":[]},{"id":607,"title":"우주 쓰레기 궤도 추적원","type":"C","typeLabel":"관습형","summary":"C · 우주 데이터","tags":["우주쓰레기","궤도추적","위성보호","우주안전데이터"]},{"id":608,"title":"우주 엘리베이터 케이블 공학자","type":"I","typeLabel":"탐구형","summary":"I · 우주 건축","tags":[]},{"id":609,"title":"우주 왕복선 조종사","type":"R","typeLabel":"실재형","summary":"R · 우주 비행","tags":[]},{"id":610,"title":"우주 정거장 무중력 조각가","type":"A","typeLabel":"예술형","summary":"A · 우주 예술","tags":[]},{"id":611,"title":"우주 캡슐 대기권 재진입 열 차단 연구원","type":"I","typeLabel":"탐구형","summary":"I · 항공우주 열공학","tags":["2000도방패","대기권재돌파","우주캡슐보호","내열타일"]},{"id":612,"title":"우주망원경 반사경 연마사","type":"I","typeLabel":"탐구형","summary":"I · 광학 정밀가공","tags":["우주거울","금빛반사경","매끄러운표면","먼우주빛모으기"]},{"id":613,"title":"우주정거장 로봇 팔 제어 연구원","type":"I","typeLabel":"탐구형","summary":"I · 우주 로봇","tags":["우주로봇팔","무중력작업","우주정거장","정밀원격조종"]},{"id":614,"title":"우체국 금융 창구사무원","type":"C","typeLabel":"관습형","summary":"C · 우편 행정","tags":["우체국창구","등기접수","친절상담","안전금융"]},{"id":615,"title":"원예치료사","type":"S","typeLabel":"사회형","summary":"S · 자연 치유","tags":[]},{"id":616,"title":"원유 신선도 집유 검사원","type":"C","typeLabel":"관습형","summary":"C · 유가공 품질","tags":["1등급우유","신선도측정","세균수검사","건강한우유"]},{"id":617,"title":"웨딩플래너","type":"S","typeLabel":"사회형","summary":"S · 결혼 기획","tags":[]},{"id":618,"title":"웹 개발자","type":"I","typeLabel":"탐구형","summary":"I · 웹 프로그래밍","tags":[]},{"id":619,"title":"웹툰 3D 배경 모델러","type":"A","typeLabel":"예술형","summary":"A · 웹툰 기술","tags":[]},{"id":620,"title":"웹툰 작가","type":"A","typeLabel":"예술형","summary":"A · 만화·웹툰","tags":[]},{"id":621,"title":"위기개입 전문상담원","type":"S","typeLabel":"사회형","summary":"S · 위기 상담","tags":[]},{"id":622,"title":"위조지폐 자외선 감별사","type":"I","typeLabel":"탐구형","summary":"I · 보안 광학","tags":["형광비밀마크","자외선빛","가짜돈찾기","보안인쇄"]},{"id":623,"title":"위험물 운송 안전 관리관","type":"C","typeLabel":"관습형","summary":"C · 화물 안전","tags":[]},{"id":624,"title":"유기견 사회화 트레이너","type":"S","typeLabel":"사회형","summary":"S · 마음 훈련","tags":[]},{"id":625,"title":"유기동물 입양 코디네이터","type":"S","typeLabel":"사회형","summary":"S · 동물 복지","tags":[]},{"id":626,"title":"유니버설 디자인 코치","type":"S","typeLabel":"사회형","summary":"S · 모두를 위한 디자인","tags":["모두를위한디자인","문턱없는세상","착한손잡이","배려설계"]},{"id":627,"title":"유소년 스포츠 지도사","type":"E","typeLabel":"진취형","summary":"E · 스포츠 지도","tags":[]},{"id":628,"title":"유아·청소년 체육지도자","type":"S","typeLabel":"사회형","summary":"S · 생활 건강","tags":[]},{"id":629,"title":"유언장 보관 관리사","type":"C","typeLabel":"관습형","summary":"C · 가사 법률","tags":[]},{"id":630,"title":"유엔(UN) 평화유지 활동가","type":"S","typeLabel":"사회형","summary":"S · 국제 평화","tags":["유엔평화유지군","전쟁반대","어린이구호","지구촌평화"]},{"id":631,"title":"유전상담사","type":"S","typeLabel":"사회형","summary":"S · 의학 상담","tags":["유전검사안내","따뜻한상담","가족건강","의학위로"]},{"id":632,"title":"유전자 검사 데이터 관리관","type":"C","typeLabel":"관습형","summary":"C · 바이오 데이터","tags":[]},{"id":633,"title":"유전자 치료 연구원","type":"I","typeLabel":"탐구형","summary":"I · 첨단 의학","tags":[]},{"id":634,"title":"유제품 발효 미생물 연구원","type":"I","typeLabel":"탐구형","summary":"I · 식품 미생물","tags":[]},{"id":635,"title":"유치원 교사","type":"S","typeLabel":"사회형","summary":"S · 유아 교육","tags":[]},{"id":636,"title":"유통 상품기획자 (MD)","type":"E","typeLabel":"진취형","summary":"E · 유통 기획","tags":["상품기획","신상품출시","트렌드리더","유통MD"]},{"id":637,"title":"유통관리사","type":"E","typeLabel":"진취형","summary":"E · 유통","tags":[]},{"id":638,"title":"육상 단거리 선수","type":"R","typeLabel":"실재형","summary":"R · 기록 스포츠","tags":[]},{"id":639,"title":"은행 지점장","type":"E","typeLabel":"진취형","summary":"E · 금융 경영","tags":["은행지점장","대출상담","금융신뢰","이웃사랑"]},{"id":640,"title":"은행원","type":"C","typeLabel":"관습형","summary":"C · 금융 창구","tags":[]},{"id":641,"title":"음료 믹솔로지스트","type":"R","typeLabel":"실재형","summary":"R · 음료 개발","tags":["무알콜에이드","과즙음료","레시피","비주얼"]},{"id":642,"title":"음반 A&R 총괄","type":"A","typeLabel":"예술형","summary":"E · 음악 기획","tags":[]},{"id":643,"title":"음성 인식 소프트웨어 연구원","type":"I","typeLabel":"탐구형","summary":"I · 음성 공학","tags":[]},{"id":644,"title":"음성 인식 언어 코퍼스 분류관","type":"C","typeLabel":"관습형","summary":"C · 인공지능 언어데이터","tags":[]},{"id":645,"title":"음악 믹싱 엔지니어","type":"A","typeLabel":"예술형","summary":"A · 음향 믹싱","tags":["사운드밸런스","좌우스피커분리","풍성한음질","완벽한조화"]},{"id":646,"title":"음악 심리 음향 연구원","type":"I","typeLabel":"탐구형","summary":"I · 청각 심리학","tags":[]},{"id":647,"title":"음악 치료사","type":"A","typeLabel":"예술형","summary":"A · 예술 치료","tags":[]},{"id":648,"title":"음악 프로듀서(비트메이커)","type":"A","typeLabel":"예술형","summary":"A · 사운드 프로듀싱","tags":[]},{"id":649,"title":"음원 저작권 데이터 등록원","type":"C","typeLabel":"관습형","summary":"C · 음악 메타데이터","tags":[]},{"id":650,"title":"음향 엔지니어","type":"R","typeLabel":"실재형","summary":"R · 무대 음향","tags":["음향콘솔","마이크조절","스피커볼륨","맑은소리"]},{"id":651,"title":"음향 주파수 분석가","type":"I","typeLabel":"탐구형","summary":"I · 소리 과학","tags":[]},{"id":652,"title":"음향물리학 연구원","type":"I","typeLabel":"탐구형","summary":"I · 소리 과학","tags":[]},{"id":653,"title":"응급구조사","type":"R","typeLabel":"실재형","summary":"R · 생명 구조","tags":["응급처치","구급차","신속","생명"]},{"id":654,"title":"응급실 전담 간호사","type":"S","typeLabel":"사회형","summary":"S · 응급 의료","tags":[]},{"id":655,"title":"의료 장비 정기점검 기술원","type":"C","typeLabel":"관습형","summary":"C · 의공 관리","tags":[]},{"id":656,"title":"의료사회복지사","type":"S","typeLabel":"사회형","summary":"S · 의료 복지","tags":[]},{"id":657,"title":"의료용 레이저 메스 연구원","type":"I","typeLabel":"탐구형","summary":"I · 의료 광학","tags":["빛의칼","피부흉터치료","정밀레이저","안전수술"]},{"id":658,"title":"의약외품 품질시험원","type":"C","typeLabel":"관습형","summary":"C · 의약외품 검사","tags":[]},{"id":659,"title":"의약품 규제과학(RA) 전문가","type":"C","typeLabel":"관습형","summary":"C · 의약 행정","tags":[]},{"id":660,"title":"의약품 유통관리원","type":"C","typeLabel":"관습형","summary":"C · 의약 유통","tags":[]},{"id":661,"title":"의족·보조기 기사","type":"S","typeLabel":"사회형","summary":"S · 재활 기기","tags":["보조기기","의지보조기사","보행교정","재활맞춤"]},{"id":662,"title":"이모티콘 작가","type":"A","typeLabel":"예술형","summary":"A · 디지털 아트","tags":[]},{"id":663,"title":"이비인후과 의사","type":"I","typeLabel":"탐구형","summary":"I · 이비인후 의료","tags":["코막힘치료","귀검사","목통증","비염치료"]},{"id":664,"title":"이산화탄소 포집(CCUS) 연구원","type":"I","typeLabel":"탐구형","summary":"I · 탄소 중립","tags":[]},{"id":665,"title":"이상 금융거래(FDS) 탐지관","type":"C","typeLabel":"관습형","summary":"C · 금융 보안","tags":["사기방지","FDS탐지","카드도용차단","실시간경보"]},{"id":666,"title":"이온 엔진 심우주 추진 연구원","type":"I","typeLabel":"탐구형","summary":"I · 우주 추진","tags":[]},{"id":667,"title":"인간-로봇 댄스 콜라보 안무가","type":"A","typeLabel":"예술형","summary":"A · 로봇 퍼포먼스","tags":[]},{"id":668,"title":"인공 산호초 수중 설치원","type":"R","typeLabel":"실재형","summary":"R · 해양 생태","tags":[]},{"id":669,"title":"인공 태양(핵융합) 플라스마 연구원","type":"I","typeLabel":"탐구형","summary":"I · 에너지 물리","tags":[]},{"id":670,"title":"인공와우 달팽이관 공학자","type":"I","typeLabel":"탐구형","summary":"I · 의공학","tags":[]},{"id":671,"title":"인공위성 궤도 분석가","type":"I","typeLabel":"탐구형","summary":"I · 항공 우주","tags":[]},{"id":672,"title":"인공위성 지상 안테나 기사","type":"R","typeLabel":"실재형","summary":"R · 우주 통신","tags":[]},{"id":673,"title":"인공지능 윤리 규정 감사관","type":"C","typeLabel":"관습형","summary":"C · AI 거버넌스","tags":[]},{"id":674,"title":"인공지능(AI) 연구원","type":"I","typeLabel":"탐구형","summary":"I · 인공지능","tags":[]},{"id":675,"title":"인권 옹호 활동가","type":"S","typeLabel":"사회형","summary":"S · 인권 운동","tags":[]},{"id":676,"title":"인류학자","type":"I","typeLabel":"탐구형","summary":"I · 인류학","tags":["동굴벽화","원시인생활","인류의기원","인류역사"]},{"id":677,"title":"인사급여 관리사무원","type":"C","typeLabel":"관습형","summary":"C · 인사 행정","tags":["급여관리","근태기록","정확한계산","인사행정"]},{"id":678,"title":"인사채용 사무원","type":"C","typeLabel":"관습형","summary":"C · 채용 행정","tags":[]},{"id":679,"title":"인지 심리학 실험 연구원","type":"I","typeLabel":"탐구형","summary":"I · 실험 심리학","tags":[]},{"id":680,"title":"인체 속 나노로봇 의사 설계자","type":"I","typeLabel":"탐구형","summary":"I · 나노 의학","tags":[]},{"id":681,"title":"인터랙티브 미디어 전시 엔지니어","type":"A","typeLabel":"예술형","summary":"A · 미디어 공학 예술","tags":[]},{"id":682,"title":"인형극(마리오네트) 조종사","type":"A","typeLabel":"예술형","summary":"A · 인형 연극","tags":[]},{"id":683,"title":"일렉트릭 기타리스트","type":"A","typeLabel":"예술형","summary":"A · 밴드 연주","tags":[]},{"id":684,"title":"일루셔니스트(마술사)","type":"A","typeLabel":"예술형","summary":"A · 마술 공연","tags":[]},{"id":685,"title":"일식 조리사","type":"R","typeLabel":"실재형","summary":"R · 전문 조리","tags":["초밥","칼다루기","신선도","정밀손질"]},{"id":686,"title":"임상 간호사","type":"S","typeLabel":"사회형","summary":"S · 병원 간호","tags":["병동간호","체온측정","주사놓기","환자돌봄"]},{"id":687,"title":"임상병리 검체 라벨링 관리사","type":"C","typeLabel":"관습형","summary":"C · 진단 검사","tags":[]},{"id":688,"title":"임상병리사","type":"I","typeLabel":"탐구형","summary":"I · 의학 검사","tags":[]},{"id":689,"title":"임상시험 데이터 모니터(CRA)","type":"C","typeLabel":"관습형","summary":"C · 의료 임상","tags":[]},{"id":690,"title":"임상심리사","type":"S","typeLabel":"사회형","summary":"S · 심리 평가","tags":[]},{"id":691,"title":"임상연구 코디네이터 (CRC)","type":"C","typeLabel":"관습형","summary":"C · 의료 연구","tags":[]},{"id":692,"title":"임상영양사","type":"S","typeLabel":"사회형","summary":"S · 맞춤 식단","tags":["병원식단","당뇨식단","회복영양","환자식"]},{"id":693,"title":"입자 물리학자","type":"I","typeLabel":"탐구형","summary":"I · 기초 물리학","tags":["원자구조","소립자","물리법칙","빛의속도"]},{"id":694,"title":"자개 나전칠기 명장","type":"A","typeLabel":"예술형","summary":"A · 전통 칠공예","tags":[]},{"id":695,"title":"자동차 딜러 (모빌리티 세일즈 전문가)","type":"E","typeLabel":"진취형","summary":"E · 모빌리티 영업","tags":[]},{"id":696,"title":"자동차 영업원","type":"E","typeLabel":"진취형","summary":"E · 영업","tags":[]},{"id":697,"title":"자동차 정기검사 검사원","type":"C","typeLabel":"관습형","summary":"C · 교통안전","tags":[]},{"id":698,"title":"자동차 정비사","type":"R","typeLabel":"실재형","summary":"R · 차량 정비","tags":[]},{"id":699,"title":"자산관리사 (프라이빗 뱅커, PB)","type":"E","typeLabel":"진취형","summary":"E · VIP 자산관리","tags":[]},{"id":700,"title":"자선 모금(펀드레이저) 전문가","type":"S","typeLabel":"사회형","summary":"S · 공익 펀딩","tags":[]},{"id":701,"title":"자영업자","type":"E","typeLabel":"진취형","summary":"E · 창업","tags":[]},{"id":702,"title":"자원봉사 코디네이터","type":"S","typeLabel":"사회형","summary":"S · 봉사 연계","tags":["봉사활동매칭","1365자원봉사","착한실천","나눔기획"]},{"id":703,"title":"자율주행 데이터 분석원","type":"C","typeLabel":"관습형","summary":"C · 모빌리티 데이터","tags":[]},{"id":704,"title":"자율주행 알고리즘 개발자","type":"I","typeLabel":"탐구형","summary":"I · 미래 모빌리티","tags":[]},{"id":705,"title":"자율주행 전장부품 조립·장착원","type":"R","typeLabel":"실재형","summary":"R · 미래 모빌리티","tags":[]},{"id":706,"title":"자율주행 헤드램프 광학 기술자","type":"I","typeLabel":"탐구형","summary":"I · 차량 광학","tags":[]},{"id":707,"title":"자전거 정비사(미캐닉)","type":"R","typeLabel":"실재형","summary":"R · 이동수단 수리","tags":[]},{"id":708,"title":"자존감 코칭 전문가","type":"S","typeLabel":"사회형","summary":"S · 자신감 회복","tags":[]},{"id":709,"title":"작곡가","type":"A","typeLabel":"예술형","summary":"A · 음악 창작","tags":[]},{"id":710,"title":"작사가","type":"A","typeLabel":"예술형","summary":"A · 음악 문학","tags":[]},{"id":711,"title":"작업치료사","type":"S","typeLabel":"사회형","summary":"S · 일상 회복","tags":[]},{"id":712,"title":"장기요양보험 등급 판정관","type":"C","typeLabel":"관습형","summary":"C · 노인 복지","tags":[]},{"id":713,"title":"장례지도사","type":"S","typeLabel":"사회형","summary":"S · 장례 지원","tags":["장례절차","유가족지원","예의","존중"]},{"id":714,"title":"장애인 보조견 훈련사","type":"S","typeLabel":"사회형","summary":"S · 생활 보조견","tags":[]},{"id":715,"title":"장애인 활동지원사","type":"S","typeLabel":"사회형","summary":"S · 장애인 자립","tags":[]},{"id":716,"title":"장애인재활상담사","type":"S","typeLabel":"사회형","summary":"S · 재활 상담","tags":[]},{"id":717,"title":"재고 관리 시스템(WMS) 운영자","type":"C","typeLabel":"관습형","summary":"C · 물류 데이터","tags":[]},{"id":718,"title":"재난 심리지원 구호요원","type":"S","typeLabel":"사회형","summary":"S · 재난 심리","tags":[]},{"id":719,"title":"재난관리 공무원","type":"S","typeLabel":"사회형","summary":"S · 재난 지원","tags":["주민대피","재난대응","복구지원","안전관리"]},{"id":720,"title":"재무회계 사무원","type":"C","typeLabel":"관습형","summary":"C · 재무 결산","tags":[]},{"id":721,"title":"재사용 로켓 착륙 유도 연구원","type":"I","typeLabel":"탐구형","summary":"I · 제어 공학","tags":[]},{"id":722,"title":"재즈 색소포니스트","type":"A","typeLabel":"예술형","summary":"A · 재즈 관악","tags":["골드색소폰","즉흥연주","재즈클럽","감성그루브"]},{"id":723,"title":"재활승마 지도사","type":"S","typeLabel":"사회형","summary":"S · 말 매개 치료","tags":[]},{"id":724,"title":"재활용품 수거원","type":"R","typeLabel":"실재형","summary":"R · 자원 순환","tags":[]},{"id":725,"title":"저글링 퍼포머","type":"A","typeLabel":"예술형","summary":"A · 거리 공연","tags":["5구저글링","공중돌리기","순발력묘기","거리축제"]},{"id":726,"title":"전기 기술자","type":"R","typeLabel":"실재형","summary":"R · 전기 설비","tags":[]},{"id":727,"title":"전기차 가상 주행 사운드 디자이너","type":"I","typeLabel":"탐구형","summary":"I · 사운드 디자인","tags":[]},{"id":728,"title":"전기차 배터리팩 교체원","type":"R","typeLabel":"실재형","summary":"R · 모빌리티 정비","tags":["전기차","배터리팩","절연장비","친환경차"]},{"id":729,"title":"전문 MC & 행사 사회자","type":"E","typeLabel":"진취형","summary":"E · 행사진행","tags":[]},{"id":730,"title":"전문상담 교사","type":"S","typeLabel":"사회형","summary":"S · 학교 상담","tags":[]},{"id":731,"title":"전자상거래 전문가","type":"E","typeLabel":"진취형","summary":"E · 전자상거래","tags":[]},{"id":732,"title":"전자세금계산서 중계 관리자","type":"C","typeLabel":"관습형","summary":"C · 전자 문서","tags":[]},{"id":733,"title":"전자책(e-Book) 편집자","type":"C","typeLabel":"관습형","summary":"C · 전자출판","tags":[]},{"id":734,"title":"전통 가야금 연주자","type":"A","typeLabel":"예술형","summary":"A · 국악 기악","tags":["열두줄가야금","국악명인","명주실소리","단아한선율"]},{"id":735,"title":"전통 떡 제조사","type":"R","typeLabel":"실재형","summary":"R · 전통 식품","tags":["쌀떡","시루떡","전통간식","쫄깃함"]},{"id":736,"title":"전통 자수장","type":"A","typeLabel":"예술형","summary":"A · 섬유 예술","tags":[]},{"id":737,"title":"전통 장류 발효 과학자","type":"I","typeLabel":"탐구형","summary":"I · 전통 식품","tags":[]},{"id":738,"title":"전통 타악 모듬북 연주자","type":"A","typeLabel":"예술형","summary":"A · 전통 타악","tags":[]},{"id":739,"title":"전통 탈춤 전수자","type":"A","typeLabel":"예술형","summary":"A · 전통 연희","tags":[]},{"id":740,"title":"전통만두·딤섬 조리사","type":"R","typeLabel":"실재형","summary":"R · 전문 조리","tags":["전문조리","수제만두","딤섬","손기술"]},{"id":741,"title":"점자 도서 교정사","type":"C","typeLabel":"관습형","summary":"C · 시각장애인 정보","tags":[]},{"id":742,"title":"정당 대변인","type":"E","typeLabel":"진취형","summary":"E · 정치 소통","tags":[]},{"id":743,"title":"정무 비서관","type":"E","typeLabel":"진취형","summary":"E · 정치 기획","tags":[]},{"id":744,"title":"정밀 시계 수리 장인","type":"R","typeLabel":"실재형","summary":"R · 정밀 가공","tags":[]},{"id":745,"title":"정보보안 감사관","type":"C","typeLabel":"관습형","summary":"C · 보안 점검","tags":[]},{"id":746,"title":"정신건강임상심리사","type":"S","typeLabel":"사회형","summary":"S · 상담","tags":["심리평가","정신건강","상담지원","회복돕기"]},{"id":747,"title":"정치부 기자","type":"E","typeLabel":"진취형","summary":"E · 언론 보도","tags":["특종보도","권력감시","취재력","정치현장"]},{"id":748,"title":"정형외과 의사","type":"I","typeLabel":"탐구형","summary":"I · 외과 의료","tags":[]},{"id":749,"title":"제과 데코레이터","type":"A","typeLabel":"예술형","summary":"A · 제과 데코","tags":["제과데코","아이싱아트","쿠키디자인","디저트장식"]},{"id":750,"title":"제빵사(파티시에)","type":"R","typeLabel":"실재형","summary":"R · 제과 제빵","tags":["빵굽기","디저트","오븐","달콤함"]},{"id":751,"title":"제약 영업원","type":"E","typeLabel":"진취형","summary":"E · 영업","tags":[]},{"id":752,"title":"제화기능사 (수제화 제작사)","type":"R","typeLabel":"실재형","summary":"R · 피혁 가공","tags":["제화기능사","수제화","발편한신발","가죽공예"]},{"id":753,"title":"제휴마케팅 전문가","type":"E","typeLabel":"진취형","summary":"E · 제휴 마케팅","tags":[]},{"id":754,"title":"젤라또 마에스트로","type":"R","typeLabel":"실재형","summary":"R · 디저트 제조","tags":["수제젤라또","신선과일","아이스크림","디저트"]},{"id":755,"title":"조력·파력 바다 발전 연구원","type":"I","typeLabel":"탐구형","summary":"I · 해양 에너지","tags":[]},{"id":756,"title":"조례 입법 연구관","type":"E","typeLabel":"진취형","summary":"E · 지방 의회","tags":[]},{"id":757,"title":"조류(새) 연구가","type":"I","typeLabel":"탐구형","summary":"I · 동물 행동학","tags":["철새관찰","망원경새보기","새소리녹음","새들의이동"]},{"id":758,"title":"조명 아트 디자이너","type":"A","typeLabel":"예술형","summary":"A · 조명 예술","tags":[]},{"id":759,"title":"조미식품 개발연구원","type":"I","typeLabel":"탐구형","summary":"I · 식품 개발","tags":[]},{"id":760,"title":"조선왕조실록 보존 연구원","type":"C","typeLabel":"관습형","summary":"C · 문화재 보존","tags":[]},{"id":761,"title":"종자(씨앗) 유전자원 연구원","type":"I","typeLabel":"탐구형","summary":"I · 식물 자원","tags":[]},{"id":762,"title":"종합사회복지관 프로그램 기획자","type":"S","typeLabel":"사회형","summary":"S · 지역 복지","tags":[]},{"id":763,"title":"주거복지 상담사","type":"S","typeLabel":"사회형","summary":"S · 주거 지원","tags":[]},{"id":764,"title":"주민센터 공무원","type":"C","typeLabel":"관습형","summary":"C · 공공 행정","tags":[]},{"id":765,"title":"주식 펀드매니저","type":"E","typeLabel":"진취형","summary":"E · 자산 운용","tags":[]},{"id":766,"title":"주얼리(보석) 디자이너","type":"A","typeLabel":"예술형","summary":"A · 귀금속 디자인","tags":[]},{"id":767,"title":"주택관리사","type":"C","typeLabel":"관습형","summary":"C · 주택 관리","tags":[]},{"id":768,"title":"준법감시인 (컴플라이언스)","type":"C","typeLabel":"관습형","summary":"C · 법률 준수","tags":[]},{"id":769,"title":"중식 조리사","type":"R","typeLabel":"실재형","summary":"R · 전문 조리","tags":["웍돌리기","불맛","짜장짬뽕","순발력"]},{"id":770,"title":"중학교 교사","type":"S","typeLabel":"사회형","summary":"S · 중등 교육","tags":["전공과목","진로탐색","성장응원","꿈설계"]},{"id":771,"title":"증권사무원","type":"C","typeLabel":"관습형","summary":"C · 증권","tags":[]},{"id":772,"title":"지구 밖 생명체 전파 탐색가(SETI)","type":"I","typeLabel":"탐구형","summary":"I · 우주생물학","tags":[]},{"id":773,"title":"지구온난화 기후 모델러","type":"I","typeLabel":"탐구형","summary":"I · 기후학","tags":["지구온난화","북극곰얼음","해수면상승","슈퍼컴퓨터"]},{"id":774,"title":"지구촌 아동결연 후원 코디네이터","type":"S","typeLabel":"사회형","summary":"S · 글로벌 결연","tags":[]},{"id":775,"title":"지능형 스피커 음향 튜너","type":"I","typeLabel":"탐구형","summary":"I · 오디오 튜닝","tags":[]},{"id":776,"title":"지도 제작 지리학자","type":"I","typeLabel":"탐구형","summary":"I · 지리 정보","tags":[]},{"id":777,"title":"지문·족적 과학수사관","type":"I","typeLabel":"탐구형","summary":"I · 법과학","tags":[]},{"id":778,"title":"지방세 부과 징수원","type":"C","typeLabel":"관습형","summary":"C · 지방 세무","tags":[]},{"id":779,"title":"지붕 기와 시공사","type":"R","typeLabel":"실재형","summary":"R · 전통 건축","tags":[]},{"id":780,"title":"지역 문화 축제 총감독","type":"A","typeLabel":"예술형","summary":"A · 축제 기획","tags":[]},{"id":781,"title":"지역사회 방문건강관리사","type":"S","typeLabel":"사회형","summary":"S · 공공 보건","tags":[]},{"id":782,"title":"지역사회 복지사","type":"S","typeLabel":"사회형","summary":"S · 사회복지","tags":["복지관","지역복지","생활지원","프로그램운영"]},{"id":783,"title":"지역아동센터 돌봄 교사","type":"S","typeLabel":"사회형","summary":"S · 아동 복지","tags":[]},{"id":784,"title":"지열 심부 탐사 연구원","type":"I","typeLabel":"탐구형","summary":"I · 지열 에너지","tags":["땅속마그마열","자연온수난방","지열발전","지구내부열"]},{"id":785,"title":"지적측량사","type":"C","typeLabel":"관습형","summary":"C · 측량","tags":[]},{"id":786,"title":"지진 지진파 분석가","type":"I","typeLabel":"탐구형","summary":"I · 지진학","tags":[]},{"id":787,"title":"지하수 수자원 탐사원","type":"I","typeLabel":"탐구형","summary":"I · 수리지질학","tags":["지하수찾기","맑은암반수","가뭄해결","수맥탐사"]},{"id":788,"title":"지하철 기관사","type":"R","typeLabel":"실재형","summary":"R · 도시 철도","tags":["지하철","출퇴근길","정밀정차","스크린도어"]},{"id":789,"title":"지하철 운행관제사","type":"C","typeLabel":"관습형","summary":"C · 도시철도 관제","tags":[]},{"id":790,"title":"직업능력개발훈련교사","type":"S","typeLabel":"사회형","summary":"S · 직업 교육","tags":[]},{"id":791,"title":"직업상담사","type":"S","typeLabel":"사회형","summary":"S · 진로·취업 상담","tags":[]},{"id":792,"title":"진주 조개 양식원","type":"R","typeLabel":"실재형","summary":"R · 보석 양식","tags":["진주조개","바다보석","양식패류","영롱함"]},{"id":793,"title":"집단상담 프로그램 퍼실리테이터","type":"S","typeLabel":"사회형","summary":"S · 그룹 코칭","tags":[]},{"id":794,"title":"차량운영 관리사무원","type":"C","typeLabel":"관습형","summary":"C · 차량 관리","tags":["차량배차","운행기록","안전점검","차량관리"]},{"id":795,"title":"차세대 2차전지 연구원","type":"I","typeLabel":"탐구형","summary":"I · 에너지 화학","tags":[]},{"id":796,"title":"차세대 디스플레이 연구원","type":"I","typeLabel":"탐구형","summary":"I · 광학 공학","tags":[]},{"id":797,"title":"착시 옵티컬 일루전 아티스트","type":"A","typeLabel":"예술형","summary":"A · 시각 예술","tags":[]},{"id":798,"title":"착용형 외골격 슈트 기술자","type":"R","typeLabel":"실재형","summary":"R · 로봇 기기","tags":[]},{"id":799,"title":"창의성 두뇌 훈련 연구원","type":"I","typeLabel":"탐구형","summary":"I · 교육 뇌과학","tags":[]},{"id":800,"title":"창호·유리 시공기사","type":"R","typeLabel":"실재형","summary":"R · 건축 마감","tags":[]},{"id":801,"title":"책 표지 북디자이너","type":"A","typeLabel":"예술형","summary":"A · 출판 디자인","tags":[]},{"id":802,"title":"챗봇 대화 디자이너","type":"I","typeLabel":"탐구형","summary":"I · 자연어 처리","tags":[]},{"id":803,"title":"천문대 천문학자","type":"I","typeLabel":"탐구형","summary":"I · 우주 과학","tags":[]},{"id":804,"title":"천연 화장품 원료 연구원","type":"I","typeLabel":"탐구형","summary":"I · 응용 화학","tags":[]},{"id":805,"title":"천체궤도 연구원","type":"I","typeLabel":"탐구형","summary":"I · 우주 천문","tags":["소행성충돌방지","혜성관측","우주망원경","지구지킴이"]},{"id":806,"title":"철도 관제사 (열차운행 관제원)","type":"C","typeLabel":"관습형","summary":"C · 철도 관제","tags":["KTX정시운행","열차신호","관제센터","철도안전"]},{"id":807,"title":"철도교통안전관리원","type":"R","typeLabel":"실재형","summary":"R · 교통 안전","tags":[]},{"id":808,"title":"청각장애인 보조견 훈련사","type":"S","typeLabel":"사회형","summary":"S · 보조견 지도","tags":[]},{"id":809,"title":"청각재활사","type":"S","typeLabel":"사회형","summary":"S · 청각 훈련","tags":[]},{"id":810,"title":"청년 주거 나눔(셰어하우스) 코디네이터","type":"S","typeLabel":"사회형","summary":"S · 주거 연대","tags":[]},{"id":811,"title":"청소년 명상 코치","type":"S","typeLabel":"사회형","summary":"S · 마음 챙김","tags":["마음챙김","싱잉볼","호흡이완","집중력회복"]},{"id":812,"title":"청소년 모험상담 지도사","type":"S","typeLabel":"사회형","summary":"S · 자연 모험","tags":[]},{"id":813,"title":"청소년 지도사","type":"S","typeLabel":"사회형","summary":"S · 청소년 활동","tags":[]},{"id":814,"title":"청소년 진로상담사","type":"S","typeLabel":"사회형","summary":"S · 진로 탐색","tags":[]},{"id":815,"title":"청소년 참여위원회 지도위원","type":"E","typeLabel":"진취형","summary":"E · 청소년 자치","tags":[]},{"id":816,"title":"체조 선수","type":"R","typeLabel":"실재형","summary":"R · 기계 체조","tags":[]},{"id":817,"title":"초경량 탄소섬유 연구원","type":"I","typeLabel":"탐구형","summary":"I · 신소재 공학","tags":[]},{"id":818,"title":"초고배율 전자현미경 조작원","type":"I","typeLabel":"탐구형","summary":"I · 나노 광학","tags":[]},{"id":819,"title":"초고속 광통신 광섬유 연구원","type":"I","typeLabel":"탐구형","summary":"I · 광통신","tags":[]},{"id":820,"title":"초고속 알고리즘 연구원","type":"I","typeLabel":"탐구형","summary":"I · 컴퓨터 과학","tags":[]},{"id":821,"title":"초대형 해상풍력 발전 효율 연구원","type":"I","typeLabel":"탐구형","summary":"I · 풍력 공학","tags":["바다위거대풍차","바람전기","해상풍력","친환경전력"]},{"id":822,"title":"초등학교 교사","type":"S","typeLabel":"사회형","summary":"S · 학교 교육","tags":["초등선생님","수업진행","친구관계","따뜻한지도"]},{"id":823,"title":"초전도 자석 연구원","type":"I","typeLabel":"탐구형","summary":"I · 물리 공학","tags":["공중부양","자석의힘","자기부상","에너지손실제로"]},{"id":824,"title":"초전도체 냉각 설비원","type":"R","typeLabel":"실재형","summary":"R · 물리 공학","tags":[]},{"id":825,"title":"초콜릿 조형물 쇼콜라티에","type":"A","typeLabel":"예술형","summary":"A · 초콜릿 아트","tags":[]},{"id":826,"title":"총기 탄도 흔적 분석관","type":"I","typeLabel":"탐구형","summary":"I · 탄도학","tags":["총알흔적","탄도궤적","발사각도","현미경대조"]},{"id":827,"title":"최단거리 물류 경로 분석가","type":"I","typeLabel":"탐구형","summary":"I · 경영 과학","tags":[]},{"id":828,"title":"추리 소설가","type":"A","typeLabel":"예술형","summary":"A · 추리 문학","tags":[]},{"id":829,"title":"축산물 등급 판정사","type":"C","typeLabel":"관습형","summary":"C · 육류 등급","tags":[]},{"id":830,"title":"축산물품질평가사","type":"C","typeLabel":"관습형","summary":"C · 축산물 품질","tags":["축산물평가","난각번호","품질등급","축산물이력제"]},{"id":831,"title":"축제 얼음 조각가","type":"A","typeLabel":"예술형","summary":"A · 빙설 예술","tags":[]},{"id":832,"title":"출입통제 보안요원","type":"C","typeLabel":"관습형","summary":"C · 시설 보안","tags":[]},{"id":833,"title":"출판 기획자","type":"E","typeLabel":"진취형","summary":"E · 출판","tags":[]},{"id":834,"title":"층간소음 방음재 개발자","type":"I","typeLabel":"탐구형","summary":"I · 소음 진동","tags":["쿵쿵소리흡수","방음매트","층간소음해결","평화로운이웃"]},{"id":835,"title":"치과 의사","type":"I","typeLabel":"탐구형","summary":"I · 구강 의료","tags":["충치치료","치과거울","양치질지도","하얀치아"]},{"id":836,"title":"치과기공사","type":"C","typeLabel":"관습형","summary":"C · 의료 기술","tags":[]},{"id":837,"title":"치과위생사","type":"S","typeLabel":"사회형","summary":"S · 구강 관리","tags":[]},{"id":838,"title":"치매 안심센터 전담 코디네이터","type":"S","typeLabel":"사회형","summary":"S · 치매 케어","tags":[]},{"id":839,"title":"치유농장(케어팜) 운영자","type":"S","typeLabel":"사회형","summary":"S · 치유 농업","tags":[]},{"id":840,"title":"친환경 농산물 인증 심사원","type":"C","typeLabel":"관습형","summary":"C · 농업 인증","tags":[]},{"id":841,"title":"친환경 바이오자원 연구원","type":"I","typeLabel":"탐구형","summary":"I · 친환경 바이오","tags":[]},{"id":842,"title":"친환경 세차 디테일러","type":"R","typeLabel":"실재형","summary":"R · 차량 케어","tags":[]},{"id":843,"title":"친환경 업사이클링 패션 디자이너","type":"A","typeLabel":"예술형","summary":"A · 친환경 패션","tags":["낡은청바지변신","업사이클링자켓","지구를살리는옷","에코패션"]},{"id":844,"title":"친환경 에코라벨 인증 평가사","type":"C","typeLabel":"관습형","summary":"C · 환경 인증","tags":[]},{"id":845,"title":"카라반 캠핑장 총지배인","type":"E","typeLabel":"진취형","summary":"E · 아웃도어 레저","tags":[]},{"id":846,"title":"캐리커처 작가","type":"A","typeLabel":"예술형","summary":"A · 인물화","tags":["얼굴특징캐치","3분캐리커처","놀이공원화가","유쾌한그림"]},{"id":847,"title":"캐릭터 상품기획원","type":"E","typeLabel":"진취형","summary":"E · 상품 기획","tags":[]},{"id":848,"title":"캘리그래피(손글씨) 작가","type":"A","typeLabel":"예술형","summary":"A · 문자 예술","tags":[]},{"id":849,"title":"캠핑 지도자","type":"S","typeLabel":"사회형","summary":"S · 야외 활동","tags":[]},{"id":850,"title":"커피 감별사(큐그레이더)","type":"E","typeLabel":"진취형","summary":"E · 커피","tags":[]},{"id":851,"title":"컨테이너선 적재 플래너","type":"C","typeLabel":"관습형","summary":"C · 항만 적하","tags":[]},{"id":852,"title":"컴퓨터 비전(영상 인식) 연구원","type":"I","typeLabel":"탐구형","summary":"I · 시각 지능","tags":[]},{"id":853,"title":"케이블카 운전관리원","type":"R","typeLabel":"실재형","summary":"R · 궤도 운송","tags":["케이블카","와이어로프","산꼭대기","안전점검"]},{"id":854,"title":"케이크 디자이너","type":"A","typeLabel":"예술형","summary":"A · 케이크 아트","tags":["케이크디자인","주문제작케이크","버터크림아트","디저트예술"]},{"id":855,"title":"케이터링 푸드 디자이너","type":"A","typeLabel":"예술형","summary":"A · 푸드 스타일링","tags":[]},{"id":856,"title":"콘서트 투어 기획자","type":"E","typeLabel":"진취형","summary":"E · 라이브 이벤트","tags":["월드투어","경기장대관","티켓팅","라이브"]},{"id":857,"title":"콘서트홀 건축 음향 설계사","type":"I","typeLabel":"탐구형","summary":"I · 건축 음향","tags":[]},{"id":858,"title":"큐브 위성(초소형 위성) 제작자","type":"I","typeLabel":"탐구형","summary":"I · 우주 공학","tags":[]},{"id":859,"title":"크루즈 선상 승무원","type":"S","typeLabel":"사회형","summary":"S · 해양 관광","tags":[]},{"id":860,"title":"클라우드 시스템 설계자","type":"I","typeLabel":"탐구형","summary":"I · 서버 인프라","tags":["인터넷저장소","클라우드서버","데이터보관","네트워크"]},{"id":861,"title":"클라우드 인프라 운영자","type":"C","typeLabel":"관습형","summary":"C · 서버 관리","tags":[]},{"id":862,"title":"타워크레인 기사","type":"R","typeLabel":"실재형","summary":"R · 건설 중장비","tags":[]},{"id":863,"title":"타일 시공 기술자","type":"R","typeLabel":"실재형","summary":"R · 실내 인테리어","tags":[]},{"id":864,"title":"탁구 선수","type":"R","typeLabel":"실재형","summary":"R · 라켓 스포츠","tags":["핑퐁","스핀서브","탁구대","스피드"]},{"id":865,"title":"탄소배출권 거래 브로커","type":"E","typeLabel":"진취형","summary":"E · 기후 금융","tags":[]},{"id":866,"title":"탄소배출량 산정원 (ESG 평가원)","type":"C","typeLabel":"관습형","summary":"C · ESG 데이터","tags":[]},{"id":867,"title":"태권도 관장 (무예 지도자)","type":"E","typeLabel":"진취형","summary":"E · 무예 교육","tags":["태권도장","인성교육","체력단련","무예리더십"]},{"id":868,"title":"태권도 사범","type":"R","typeLabel":"실재형","summary":"R · 무도 스포츠","tags":[]},{"id":869,"title":"태권도 시범단 퍼포머","type":"A","typeLabel":"예술형","summary":"A · 무도 공연","tags":[]},{"id":870,"title":"태양광 무인 비행기 연구원","type":"I","typeLabel":"탐구형","summary":"I · 항공 에너지","tags":[]},{"id":871,"title":"태양광 패널 시공기사","type":"R","typeLabel":"실재형","summary":"R · 신재생에너지","tags":[]},{"id":872,"title":"태풍 추적 기상학자","type":"I","typeLabel":"탐구형","summary":"I · 극한 기상","tags":["태풍경로","레이더추적","기상특보","바람비"]},{"id":873,"title":"택배 분류·배송원","type":"R","typeLabel":"실재형","summary":"R · 생활 물류","tags":[]},{"id":874,"title":"택시 운전기사","type":"R","typeLabel":"실재형","summary":"R · 도시 운송","tags":["골목길찾기","내비게이션","안전운전","승객안내"]},{"id":875,"title":"테마파크 공간 연출가","type":"A","typeLabel":"예술형","summary":"A · 공간 연출","tags":["놀이공원테마","마법의성연출","환상의나라","포토존맛집"]},{"id":876,"title":"테마파크 기획자","type":"E","typeLabel":"진취형","summary":"E · 여가 기획","tags":[]},{"id":877,"title":"테마파크 운영 총괄","type":"E","typeLabel":"진취형","summary":"E · 엔터테인먼트 파크","tags":[]},{"id":878,"title":"테마파크 캐스트(놀이공원 크루)","type":"S","typeLabel":"사회형","summary":"S · 여가 서비스","tags":[]},{"id":879,"title":"테이블웨어(예쁜 식기) 디자이너","type":"A","typeLabel":"예술형","summary":"A · 리빙 디자인","tags":[]},{"id":880,"title":"통계청 인구조사 분석관","type":"C","typeLabel":"관습형","summary":"C · 국가 통계","tags":[]},{"id":881,"title":"투명 알루미늄 신소재 개발자","type":"I","typeLabel":"탐구형","summary":"I · 재료 공학","tags":[]},{"id":882,"title":"투자 심사역 (VC)","type":"E","typeLabel":"진취형","summary":"E · 벤처 투자","tags":[]},{"id":883,"title":"트랙터 운전기사","type":"R","typeLabel":"실재형","summary":"R · 농업 운송","tags":[]},{"id":884,"title":"특수반려동물 돌봄사","type":"S","typeLabel":"사회형","summary":"S · 이색동물 케어","tags":[]},{"id":885,"title":"특수학교 교사","type":"S","typeLabel":"사회형","summary":"S · 특수 교육","tags":[]},{"id":886,"title":"특수효과(폭죽) 기술자","type":"R","typeLabel":"실재형","summary":"R · 공연 효과","tags":["불꽃축제","화약점화","밤하늘수놓기","안전제일"]},{"id":887,"title":"특허청 특허 심사관","type":"C","typeLabel":"관습형","summary":"C · 특허 검토","tags":[]},{"id":888,"title":"파생상품 개발자","type":"E","typeLabel":"진취형","summary":"E · 금융 공학","tags":[]},{"id":889,"title":"판구조 지각 변동 연구원","type":"I","typeLabel":"탐구형","summary":"I · 지구물리학","tags":[]},{"id":890,"title":"판소리 소리꾼","type":"A","typeLabel":"예술형","summary":"A · 전통 성악","tags":[]},{"id":891,"title":"판타지 배경 일러스트레이터","type":"A","typeLabel":"예술형","summary":"A · 디지털 배경","tags":[]},{"id":892,"title":"판타지 소설가","type":"A","typeLabel":"예술형","summary":"A · 판타지 문학","tags":["해리포터같은세상","드래곤소환","마법학교","판타지세계관"]},{"id":893,"title":"판토마임(마임) 예술가","type":"A","typeLabel":"예술형","summary":"A · 무언극","tags":["투명벽더듬기","침묵의연기","몸짓표현","무언극"]},{"id":894,"title":"팝업스토어 기획자","type":"E","typeLabel":"진취형","summary":"E · 공간 마케팅","tags":[]},{"id":895,"title":"팟캐스트 오디오 연출가","type":"A","typeLabel":"예술형","summary":"A · 오디오 드라마","tags":[]},{"id":896,"title":"패션 디자이너","type":"A","typeLabel":"예술형","summary":"A · 의류 디자인","tags":[]},{"id":897,"title":"패션 머천다이저","type":"E","typeLabel":"진취형","summary":"E · 패션 기획","tags":[]},{"id":898,"title":"패션 바이어","type":"E","typeLabel":"진취형","summary":"E · 패션 유통","tags":[]},{"id":899,"title":"패션 스타일리스트(코디네이터)","type":"A","typeLabel":"예술형","summary":"A · 패션 연출","tags":["아이돌의상코디","센스있는착장","옷장스타일링","패셔니스타"]},{"id":900,"title":"패키지(과자 상자) 디자이너","type":"A","typeLabel":"예술형","summary":"A · 포장 디자인","tags":[]},{"id":901,"title":"퍼포먼스 마케터","type":"E","typeLabel":"진취형","summary":"E · 디지털 마케팅","tags":[]},{"id":902,"title":"페로브스카이트 태양전지 연구원","type":"I","typeLabel":"탐구형","summary":"I · 차세대 태양광","tags":[]},{"id":903,"title":"평생교육사","type":"S","typeLabel":"사회형","summary":"S · 평생 교육","tags":[]},{"id":904,"title":"평화소통 교육전문가 (대화 지도사)","type":"S","typeLabel":"사회형","summary":"S · 평화 대화","tags":[]},{"id":905,"title":"폐배터리 리튬 희토류 회수 연구원","type":"I","typeLabel":"탐구형","summary":"I · 자원 순환","tags":[]},{"id":906,"title":"폰트(서체) 디자이너","type":"A","typeLabel":"예술형","summary":"A · 타이포그래피","tags":["귀여운한글폰트","글자디자인","손글씨폰트","타이포아트"]},{"id":907,"title":"폴리 아티스트(효과음 제작자)","type":"A","typeLabel":"예술형","summary":"A · 음향 효과","tags":[]},{"id":908,"title":"표구사","type":"A","typeLabel":"예술형","summary":"A · 미술품 보존·장식","tags":[]},{"id":909,"title":"표준 규격서(KS) 편집관","type":"C","typeLabel":"관습형","summary":"C · 산업 표준","tags":[]},{"id":910,"title":"푸드 스타일리스트","type":"A","typeLabel":"예술형","summary":"A · 음식 연출","tags":["먹음직스러운촬영","치즈늘리기","침샘자극음식","음식사진스타일링"]},{"id":911,"title":"푸드 카빙(조각) 전문가","type":"A","typeLabel":"예술형","summary":"A · 푸드 조각","tags":["푸드카빙","과일조각","식품조각","조각칼솜씨"]},{"id":912,"title":"푸드뱅크 관리자","type":"S","typeLabel":"사회형","summary":"S · 식품 나눔","tags":[]},{"id":913,"title":"품질관리(QC) 검사원","type":"C","typeLabel":"관습형","summary":"C · 제품 검사","tags":[]},{"id":914,"title":"풋웨어(신발) 디자이너","type":"A","typeLabel":"예술형","summary":"A · 신발 디자인","tags":[]},{"id":915,"title":"풍력발전 터빈 정비원","type":"R","typeLabel":"실재형","summary":"R · 신재생에너지","tags":[]},{"id":916,"title":"풍물패 북·장구 제작자","type":"R","typeLabel":"실재형","summary":"R · 전통 악기","tags":[]},{"id":917,"title":"프랜차이즈 가맹관리원","type":"E","typeLabel":"진취형","summary":"E · 프랜차이즈","tags":["가맹점관리","서비스점검","운영지원","품질관리"]},{"id":918,"title":"프랜차이즈 운영관리자","type":"E","typeLabel":"진취형","summary":"E · 가맹 사업","tags":[]},{"id":919,"title":"프로 격투기 프로모터","type":"E","typeLabel":"진취형","summary":"E · 격투 비즈니스","tags":[]},{"id":920,"title":"프로 골프 코치","type":"E","typeLabel":"진취형","summary":"E · 스포츠 지도","tags":[]},{"id":921,"title":"프로 농구선수","type":"R","typeLabel":"실재형","summary":"R · 구기 스포츠","tags":["덩크슛","드리블","3점슛","점프력"]},{"id":922,"title":"프로 야구선수","type":"R","typeLabel":"실재형","summary":"R · 구기 스포츠","tags":[]},{"id":923,"title":"프로 축구선수","type":"R","typeLabel":"실재형","summary":"R · 구기 스포츠","tags":[]},{"id":924,"title":"프로 치어리더 응원단장","type":"E","typeLabel":"진취형","summary":"E · 응원 총괄","tags":[]},{"id":925,"title":"플라멩코 무용수","type":"A","typeLabel":"예술형","summary":"A · 민속 무용","tags":[]},{"id":926,"title":"플로리스트(꽃 예술가)","type":"A","typeLabel":"예술형","summary":"A · 화훼 장식","tags":["졸업식꽃다발","꽃향기가득","플라워바구니","행복한꽃선물"]},{"id":927,"title":"플루티스트(오케스트라 관악)","type":"A","typeLabel":"예술형","summary":"A · 목관 연주","tags":["은빛플루트","청아한새소리","맑은고음","오케스트라목관"]},{"id":928,"title":"피겨 스케이팅 코치","type":"R","typeLabel":"실재형","summary":"R · 빙상 스포츠","tags":["은반요정","트리플점프","스핀","빙상자세"]},{"id":929,"title":"피부과 의사","type":"I","typeLabel":"탐구형","summary":"I · 피부 의료","tags":[]},{"id":930,"title":"피아노 음악 학원 선생님","type":"A","typeLabel":"예술형","summary":"A · 음악 교육","tags":[]},{"id":931,"title":"피아노 조율사","type":"R","typeLabel":"실재형","summary":"R · 악기 조율","tags":[]},{"id":932,"title":"피아니스트","type":"A","typeLabel":"예술형","summary":"A · 건반 연주","tags":[]},{"id":933,"title":"피자 피체이올로","type":"R","typeLabel":"실재형","summary":"R · 전문 조리","tags":[]},{"id":934,"title":"핀테크 전문가","type":"E","typeLabel":"진취형","summary":"E · 금융 기술","tags":[]},{"id":935,"title":"필적·문서 위조 감정관","type":"I","typeLabel":"탐구형","summary":"I · 문서 감정","tags":[]},{"id":936,"title":"학교 급식 조리사","type":"R","typeLabel":"실재형","summary":"R · 단체 급식","tags":[]},{"id":937,"title":"학교 도서관 사서 선생님","type":"C","typeLabel":"관습형","summary":"C · 학교 도서","tags":[]},{"id":938,"title":"학교 부적응 학생 멘토","type":"S","typeLabel":"사회형","summary":"S · 학교 적응","tags":["등교지원","친근한형누나","따뜻한동행","마음열기"]},{"id":939,"title":"학교보안관 (학생보호인력)","type":"S","typeLabel":"사회형","summary":"S · 학교 안전","tags":[]},{"id":940,"title":"학교전담경찰관 (SPO)","type":"S","typeLabel":"사회형","summary":"S · 청소년 선도","tags":[]},{"id":941,"title":"학교폭력 피해 전담 상담사","type":"S","typeLabel":"사회형","summary":"S · 피해 회복","tags":[]},{"id":942,"title":"학습동기 코칭 전문가","type":"S","typeLabel":"사회형","summary":"S · 공부 코칭","tags":[]},{"id":943,"title":"한복·의류 수선사","type":"R","typeLabel":"실재형","summary":"R · 섬유 가공","tags":[]},{"id":944,"title":"한식 조리사","type":"R","typeLabel":"실재형","summary":"R · 전문 조리","tags":[]},{"id":945,"title":"한의사","type":"I","typeLabel":"탐구형","summary":"I · 전통 의학","tags":[]},{"id":946,"title":"항공교통관제사","type":"C","typeLabel":"관습형","summary":"C · 항공 안전","tags":[]},{"id":947,"title":"항공기 객실 승무원","type":"S","typeLabel":"사회형","summary":"S · 항공 서비스","tags":[]},{"id":948,"title":"항공기 적재 중량 계산사","type":"C","typeLabel":"관습형","summary":"C · 항공 무게중심","tags":[]},{"id":949,"title":"항공기 정비사","type":"R","typeLabel":"실재형","summary":"R · 항공 정비","tags":[]},{"id":950,"title":"항공사 노선 기획자","type":"E","typeLabel":"진취형","summary":"E · 항공 네트워크","tags":[]},{"id":951,"title":"항공운항관리사","type":"E","typeLabel":"진취형","summary":"E · 항공","tags":[]},{"id":952,"title":"항만운송 사무원","type":"C","typeLabel":"관습형","summary":"C · 항만","tags":[]},{"id":953,"title":"해난구조대원","type":"R","typeLabel":"실재형","summary":"R · 특수 구조","tags":[]},{"id":954,"title":"해녀(바다 물질 장인)","type":"R","typeLabel":"실재형","summary":"R · 전통 어로","tags":["바다물질","숨비소리","전복소라","제주바다"]},{"id":955,"title":"해상교통관제사 (VTS)","type":"C","typeLabel":"관습형","summary":"C · 항만 관제","tags":[]},{"id":956,"title":"해양 생물학자","type":"I","typeLabel":"탐구형","summary":"I · 해양 생태","tags":["고래노래","심해어탐구","바다생물","산호초연구"]},{"id":957,"title":"해양경찰관","type":"R","typeLabel":"실재형","summary":"R · 해양 안전","tags":[]},{"id":958,"title":"해양스포츠 지도사","type":"E","typeLabel":"진취형","summary":"E · 해양 레저","tags":[]},{"id":959,"title":"해양포유류 구조사","type":"S","typeLabel":"사회형","summary":"S · 해양 구호","tags":[]},{"id":960,"title":"해양환경 보호활동가","type":"S","typeLabel":"사회형","summary":"S · 시민 실천","tags":[]},{"id":961,"title":"해외 공장 설립 컨설턴트","type":"E","typeLabel":"진취형","summary":"E · 해외 투자","tags":[]},{"id":962,"title":"해외 대사관 총영사","type":"E","typeLabel":"진취형","summary":"E · 재외국민 보호","tags":[]},{"id":963,"title":"해외 조달청 입찰 전문가","type":"E","typeLabel":"진취형","summary":"E · 국제 조달","tags":[]},{"id":964,"title":"해외영업원","type":"E","typeLabel":"진취형","summary":"E · 해외 영업","tags":[]},{"id":965,"title":"해저 유물 탐사원","type":"I","typeLabel":"탐구형","summary":"I · 수중 고고학","tags":[]},{"id":966,"title":"해저 지형 음파 탐사원","type":"I","typeLabel":"탐구형","summary":"I · 해양 지질","tags":[]},{"id":967,"title":"행사 기획자","type":"E","typeLabel":"진취형","summary":"E · 행사 기획","tags":[]},{"id":968,"title":"행정사","type":"E","typeLabel":"진취형","summary":"E · 행정 업무","tags":[]},{"id":969,"title":"헤어 디자이너","type":"A","typeLabel":"예술형","summary":"A · 헤어 아트","tags":["가위커트","볼륨파마","트렌디헤어","미용실원장님"]},{"id":970,"title":"헬스 트레이너","type":"R","typeLabel":"실재형","summary":"R · 체력 단련","tags":[]},{"id":971,"title":"현대 한복 디자이너","type":"A","typeLabel":"예술형","summary":"A · 전통 복식 현대화","tags":["고운생활한복","한복의세계화","전통문양치마","예쁜저고리"]},{"id":972,"title":"현대미술 설치 미술가","type":"A","typeLabel":"예술형","summary":"A · 설치 미술","tags":[]},{"id":973,"title":"현악기 제작·수리공","type":"R","typeLabel":"실재형","summary":"R · 악기 제작","tags":[]},{"id":974,"title":"협상 전문가","type":"E","typeLabel":"진취형","summary":"E · 국제 협상","tags":[]},{"id":975,"title":"호스피스 전문간호사","type":"S","typeLabel":"사회형","summary":"S · 완화 의료","tags":[]},{"id":976,"title":"호텔 총지배인","type":"E","typeLabel":"진취형","summary":"E · 호텔 경영","tags":[]},{"id":977,"title":"호텔 컨시어지","type":"S","typeLabel":"사회형","summary":"S · 호텔 서비스","tags":["호텔리어","친절한안내","VIP서비스","완벽한하루"]},{"id":978,"title":"홀로그램 3D 입체 영상 연구원","type":"I","typeLabel":"탐구형","summary":"I · 홀로그래피","tags":[]},{"id":979,"title":"홀로그램 공연 비주얼 디렉터","type":"A","typeLabel":"예술형","summary":"A · 홀로그램 연출","tags":[]},{"id":980,"title":"홍보(PR) 전문가","type":"E","typeLabel":"진취형","summary":"E · 기업 홍보","tags":["소통","신뢰형성","보도자료","대외관계"]},{"id":981,"title":"화과자 전통 공예 명장","type":"A","typeLabel":"예술형","summary":"A · 전통 디저트","tags":[]},{"id":982,"title":"화물트럭 운전기사","type":"R","typeLabel":"실재형","summary":"R · 화물 물류","tags":[]},{"id":983,"title":"화산학자","type":"I","typeLabel":"탐구형","summary":"I · 지질 과학","tags":[]},{"id":984,"title":"화이트 해커(정보보안 전문가)","type":"I","typeLabel":"탐구형","summary":"I · 사이버 보안","tags":[]},{"id":985,"title":"화장품 브랜드 기획자 (뷰티 BM)","type":"E","typeLabel":"진취형","summary":"E · 화장품 비즈니스","tags":[]},{"id":986,"title":"화장품 품질평가원","type":"C","typeLabel":"관습형","summary":"C · 화장품 규격","tags":[]},{"id":987,"title":"화재 원인 과학 감식관","type":"I","typeLabel":"탐구형","summary":"I · 화재 감식","tags":[]},{"id":988,"title":"화학 실험 연구원","type":"I","typeLabel":"탐구형","summary":"I · 순수 화학","tags":["비커실험","색깔변화","화학반응","분자구조"]},{"id":989,"title":"화훼 식물 재배원","type":"R","typeLabel":"실재형","summary":"R · 원예 농업","tags":["예쁜꽃","화초키우기","화분분갈이","꽃향기"]},{"id":990,"title":"확률 통계학자","type":"I","typeLabel":"탐구형","summary":"I · 통계학","tags":[]},{"id":991,"title":"환경 컨설턴트","type":"E","typeLabel":"진취형","summary":"E · 환경","tags":[]},{"id":992,"title":"환경미화 용역 감독관","type":"C","typeLabel":"관습형","summary":"C · 청결 관리","tags":[]},{"id":993,"title":"환경미화원","type":"R","typeLabel":"실재형","summary":"R · 도시 환경","tags":[]},{"id":994,"title":"환자 심리안정 치료사","type":"S","typeLabel":"사회형","summary":"S · 심리 돌봄","tags":[]},{"id":995,"title":"회계사무원","type":"C","typeLabel":"관습형","summary":"C · 회계","tags":[]},{"id":996,"title":"효도관광 전담 가이드","type":"S","typeLabel":"사회형","summary":"S · 실버 여행","tags":[]},{"id":997,"title":"AI 데이터 라벨러 검수관","type":"C","typeLabel":"관습형","summary":"C · AI 학습데이터","tags":[]},{"id":998,"title":"AI 윤리 알고리즘 연구원","type":"I","typeLabel":"탐구형","summary":"I · AI 윤리","tags":[]},{"id":999,"title":"AI 작곡 멜로디 분석가","type":"I","typeLabel":"탐구형","summary":"I · 음악 정보학","tags":[]},{"id":1000,"title":"AI 프롬프트 생성 예술가","type":"A","typeLabel":"예술형","summary":"A · AI 아트","tags":[]},{"id":1001,"title":"AR 증강현실 인터랙션 디자이너","type":"A","typeLabel":"예술형","summary":"A · 증강현실","tags":[]},{"id":1002,"title":"ASMR 사운드 크리에이터","type":"A","typeLabel":"예술형","summary":"A · 소리 미디어","tags":[]},{"id":1003,"title":"B2B 기업영업 전문가","type":"E","typeLabel":"진취형","summary":"E · 기업 영업","tags":[]},{"id":1004,"title":"CEO (기업 대표)","type":"E","typeLabel":"진취형","summary":"E · 기업 경영","tags":[]},{"id":1005,"title":"CF 광고 감독","type":"A","typeLabel":"예술형","summary":"A · 광고 연출","tags":[]},{"id":1006,"title":"DJ(디제이)","type":"A","typeLabel":"예술형","summary":"A · 클럽·페스티벌 음악","tags":["턴테이블믹싱","음악축제","신나는디제잉","비트매칭"]},{"id":1007,"title":"DNA 데이터 저장 장치 개발자","type":"I","typeLabel":"탐구형","summary":"I · 분자 정보학","tags":[]},{"id":1008,"title":"DNA 유전자 감식관","type":"I","typeLabel":"탐구형","summary":"I · 법의 유전학","tags":[]},{"id":1009,"title":"e스포츠 구단주","type":"E","typeLabel":"진취형","summary":"E · 게임 비즈니스","tags":[]},{"id":1010,"title":"ESG 친환경 펀드 기획자","type":"E","typeLabel":"진취형","summary":"E · 지속가능 금융","tags":[]},{"id":1011,"title":"GMP 제약공장 품질관리원","type":"C","typeLabel":"관습형","summary":"C · 의약품 제조","tags":[]},{"id":1012,"title":"HACCP 식품안전 인증 심사관","type":"C","typeLabel":"관습형","summary":"C · 식품 인증","tags":["HACCP인증","깨끗한과자공장","식품안전","위생점검"]},{"id":1013,"title":"K-POP 안무가","type":"A","typeLabel":"예술형","summary":"A · 댄스 퍼포먼스","tags":[]},{"id":1014,"title":"KTX 고속열차 기관사","type":"R","typeLabel":"실재형","summary":"R · 철도 운송","tags":["고속철도","정시도착","기차운전","안전운행"]},{"id":1015,"title":"KTX 열차 승무원","type":"S","typeLabel":"사회형","summary":"S · 철도 서비스","tags":[]},{"id":1016,"title":"MCN 기획자 (크리에이터 매니저)","type":"E","typeLabel":"진취형","summary":"E · 인플루언서 매니지먼트","tags":[]},{"id":1017,"title":"NFT 디지털 아트 큐레이터","type":"A","typeLabel":"예술형","summary":"A · 디지털 자산 예술","tags":[]},{"id":1018,"title":"POS 결제단말기 전산 관리자","type":"C","typeLabel":"관습형","summary":"C · 결제 시스템","tags":[]},{"id":1019,"title":"SF 공상과학 소설가","type":"A","typeLabel":"예술형","summary":"A · SF 문학","tags":[]},{"id":1020,"title":"VR/AR 체험관 하드웨어 관리자","type":"R","typeLabel":"실재형","summary":"R · 실감 미디어","tags":[]}];
+
+    const RIASEC_FILTERS = [
+      { code: "ALL", label: "전체 보기" },
+      { code: "R", label: "R · 실재형" },
+      { code: "I", label: "I · 탐구형" },
+      { code: "A", label: "A · 예술형" },
+      { code: "S", label: "S · 사회형" },
+      { code: "E", label: "E · 진취형" },
+      { code: "C", label: "C · 관습형" }
+    ];
+
+    const STORAGE_KEY_API = "gemini_career_app_api_key_v4";
+    const STORAGE_KEY_CACHE = "gemini_career_app_cache_v4";
+    const STORAGE_KEY_JOBS = "gemini_career_app_jobs_v4";
+
+    let runtimeApiKey = DEFAULT_API_KEY;
+    let runtimeCache = {};
+    let jobsList = [...SAMPLE_JOBS];
+    let selectedType = "ALL";
+    let searchQuery = "";
+
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const modelSelect = document.getElementById("modelSelect");
+    const saveKeyBtn = document.getElementById("saveKeyBtn");
+    const testKeyBtn = document.getElementById("testKeyBtn");
+    const openImportBtn = document.getElementById("openImportBtn");
+    const apiStatus = document.getElementById("apiStatus");
+    const searchInput = document.getElementById("searchInput");
+    const filterRow = document.getElementById("filterRow");
+    const resultCount = document.getElementById("resultCount");
+    const jobsGrid = document.getElementById("jobsGrid");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalType = document.getElementById("modalType");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function safeStorageGet(key) {
+      try { return window.localStorage.getItem(key); } catch { return null; }
+    }
+
+    function safeStorageSet(key, value) {
+      try { window.localStorage.setItem(key, value); return true; } catch { return false; }
+    }
+
+    function initState() {
+      const savedKey = safeStorageGet(STORAGE_KEY_API);
+      if (savedKey) runtimeApiKey = savedKey;
+      apiKeyInput.value = runtimeApiKey;
+
+      const savedJobs = safeStorageGet(STORAGE_KEY_JOBS);
+      if (savedJobs) {
+        try {
+          const parsed = JSON.parse(savedJobs);
+          if (Array.isArray(parsed) && parsed.length > 0) jobsList = parsed;
+        } catch {}
+      }
+
+      const savedCache = safeStorageGet(STORAGE_KEY_CACHE);
+      if (savedCache) {
+        try { runtimeCache = JSON.parse(savedCache); } catch {}
+      }
+
+      apiStatus.textContent = `현재 ${jobsList.length.toLocaleString()}개 직업이 등록되어 있습니다. [1020개 데이터 불러오기]로 전체 목록을 넣을 수 있어요.`;
+    }
+
+    function renderFilters() {
+      filterRow.innerHTML = "";
+      RIASEC_FILTERS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (selectedType === item.code ? " active" : "");
+        btn.textContent = item.label;
+        btn.onclick = () => {
+          selectedType = item.code;
+          renderFilters();
+          renderJobs();
+        };
+        filterRow.appendChild(btn);
+      });
+    }
+
+    function getFilteredJobs() {
+      const q = searchQuery.trim().toLowerCase();
+      return jobsList.filter((job) => {
+        const matchesType = selectedType === "ALL" || job.type === selectedType;
+        if (!matchesType) return false;
+        if (!q) return true;
+        const inTitle = (job.title || "").toLowerCase().includes(q);
+        const inSummary = (job.summary || "").toLowerCase().includes(q);
+        const inTags = (job.tags || []).some((t) => String(t).toLowerCase().includes(q));
+        return inTitle || inSummary || inTags;
+      });
+    }
+
+    function renderJobs() {
+      const filtered = getFilteredJobs();
+      resultCount.textContent = `${filtered.length.toLocaleString()}개 직업`;
+      jobsGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        jobsGrid.innerHTML = `<div class="empty-state">조건에 맞는 직업이 없어요. 검색어나 유형을 바꿔 보세요!</div>`;
+        return;
+      }
+
+      filtered.slice(0, 300).forEach((job) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const tagsHtml = (job.tags || [])
+          .slice(0, 3)
+          .map((tag) => `<span class="tag">#${escapeHtml(tag)}</span>`)
+          .join("");
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <h2 class="job-title">${escapeHtml(job.title)}</h2>
+              <span class="type-pill">${escapeHtml(job.typeLabel || job.type)}</span>
+            </div>
+            <p class="job-desc">${escapeHtml(job.summary || "")}</p>
+          </div>
+          <div class="tags">${tagsHtml}</div>
+        `;
+
+        card.onclick = () => openJobModal(job);
+        jobsGrid.appendChild(card);
+      });
+
+      if (filtered.length > 300) {
+        const moreNote = document.createElement("div");
+        moreNote.className = "empty-state";
+        moreNote.textContent = `검색 결과가 ${filtered.length.toLocaleString()}개입니다. 위 검색창에 직업 이름이나 키워드를 입력하면 원하는 직업을 바로 찾을 수 있어요!`;
+        jobsGrid.appendChild(moreNote);
+      }
+    }
+
+    function getCandidateModels() {
+      const chosen = modelSelect.value;
+      if (chosen === "auto") return FALLBACK_MODELS;
+      return [chosen, ...FALLBACK_MODELS.filter((m) => m !== chosen)];
+    }
+
+    async function callGeminiWithFallback(promptText, expectJson) {
+      const key = (apiKeyInput.value || runtimeApiKey || "").trim();
+      if (!key) throw new Error("API 키가 비어 있습니다.");
+
+      const models = getCandidateModels();
+      let lastError = null;
+
+      for (const model of models) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+        const body = {
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { temperature: 0.6 }
+        };
+        if (expectJson) body.generationConfig.responseMimeType = "application/json";
+
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          });
+          const data = await res.json();
+
+          if (res.ok) {
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            return { text, model };
+          }
+
+          const msg = data?.error?.message || `HTTP ${res.status}`;
+          lastError = new Error(`[${model}] ${msg}`);
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      throw lastError || new Error("모든 모델 호출에 실패했습니다.");
+    }
+
+    function buildOfflineFallbackGuide(job) {
+      const typeGuides = {
+        R: {
+          majors: ["기계·로봇공학과", "스마트팜·환경공학과", "항공우주·모빌리티공학과"],
+          activities: ["블록·로봇 키트나 과학 실험 상자로 직접 조립해 보기", "생활 속 기계나 자연 현상이 작동하는 원리 관찰 일기 쓰기", "학교 과학 동아리나 발명 대회에 참여해 만들기 경험 쌓기"],
+          skills: ["손과 도구를 다루는 조작 능력: 설계한 아이디어를 실제로 만들어 내는 힘이에요.", "문제 해결력: 기계나 환경에 문제가 생겼을 때 원인을 차근차근 찾아 고쳐요.", "안전 의식: 실험과 제작 과정에서 규칙을 지키며 꼼꼼하게 작업해요."]
+        },
+        I: {
+          majors: ["생명과학·생태학과", "데이터과학·인공지능학과", "지구환경·기후과학과"],
+          activities: ["궁금한 주제를 정해 도서관에서 과학 책과 백과사전 찾아 읽기", "식물 성장, 날씨 변화, 별자리 등을 꾸준히 관찰하고 표로 기록하기", "코딩이나 퍼즐 문제로 논리적으로 생각하는 연습하기"],
+          skills: ["탐구심과 질문하는 힘: '왜 그럴까?' 호기심을 갖고 끝까지 파고들어요.", "논리적 분석력: 관찰한 자료를 비교하고 규칙을 찾아내는 능력이에요.", "끈기와 집중력: 실험과 연구 결과를 차분하게 기다리며 기록해요."]
+        },
+        A: {
+          majors: ["시각·미디어디자인학과", "디지털콘텐츠·애니메이션학과", "공연예술·문화콘텐츠학과"],
+          activities: ["그림, 사진, 짧은 영상, 음악 등 나만의 작품을 꾸준히 만들어 보기", "전시회, 공연, 애니메이션을 보고 색감과 표현 방식 메모하기", "이야기 만들기나 캐릭터 디자인 노트를 만들어 아이디어 모으기"],
+          skills: ["창의적 표현력: 생각과 감정을 색, 소리, 움직임으로 새롭게 표현해요.", "미적 감각: 어울리는 색과 구도, 분위기를 섬세하게 느끼고 다듬어요.", "상상력: 아직 세상에 없는 새로운 장면이나 이야기를 떠올리는 힘이에요."]
+        },
+        S: {
+          majors: ["교육학·아동청소년학과", "심리상담·사회복지학과", "언어·문화교류학과"],
+          activities: ["모둠 활동에서 친구들의 의견을 잘 듣고 서로 돕는 역할 맡기", "동화책이나 위인전을 읽고 등장인물의 마음과 입장 생각해 보기", "학교 봉사 활동이나 또래 상담 활동에 적극적으로 참여하기"],
+          skills: ["공감과 경청 능력: 다른 사람의 마음과 어려움을 따뜻하게 이해해요.", "의사소통 능력: 어려운 내용도 상대방 눈높이에 맞춰 쉽게 설명해요.", "협동심: 여러 친구와 힘을 합쳐 함께 문제를 해결해 나가요."]
+        },
+        E: {
+          majors: ["경영·창업학과", "문화기획·콘텐츠프로듀싱학과", "국제통상·미래전략학과"],
+          activities: ["학급 행사, 모둠 발표, 캠페인 아이디어를 직접 기획하고 진행해 보기", "신문이나 어린이 뉴스를 읽으며 세상의 새로운 변화와 트렌드 살피기", "친구들 앞에서 내 생각을 자신 있게 발표하는 연습하기"],
+          skills: ["기획력과 추진력: 목표를 세우고 실행 순서를 정해 끝까지 이끌어요.", "리더십: 팀원들의 장점을 살려 함께 움직이도록 격려해요.", "도전 정신: 새로운 일에도 두려워하지 않고 아이디어를 시도해요."]
+        },
+        C: {
+          majors: ["문헌정보·기록관리학과", "정보보안·데이터품질학과", "행정·금융회계학과"],
+          activities: ["내 책상, 학용품, 컴퓨터 파일을 주제별로 깔끔하게 정리하는 습관 들이기", "독서 기록장이나 용돈 기입장을 빠짐없이 꾸준히 작성하기", "규칙과 순서가 중요한 보드게임이나 코딩 블록 활동 해보기"],
+          skills: ["꼼꼼함과 정확성: 작은 실수나 빠진 부분이 없는지 차분히 확인해요.", "체계적 정리 능력: 많은 정보와 자료를 기준에 따라 알기 쉽게 분류해요.", "책임감: 맡은 약속과 규칙을 끝까지 성실하게 지켜요."]
+        }
+      };
+
+      const base = typeGuides[job.type] || typeGuides.I;
+      return {
+        isFallback: true,
+        whatTheyDo: [
+          job.summary || `${job.title} 분야에서 새로운 가치를 만들어 내는 전문가예요.`,
+          "문제를 해결하거나 새로운 아이디어를 실현하기 위해 자료를 조사하고 계획을 세워요.",
+          "다른 분야의 전문가들과 협력하며 사람들에게 도움이 되는 결과물을 완성해요."
+        ],
+        majors: base.majors,
+        nowActivities: base.activities,
+        skillsToGrow: base.skills
+      };
+    }
+
+    async function fetchCareerGuide(job) {
+      const prompt = `
+당신은 초등학교 5~6학년 학생에게 미래 직업을 따뜻하고 알기 쉽게 설명해 주는 진로 선생님입니다.
+다음 직업에 대해 초등학생이 이해할 수 있는 쉬운 말과 구체적인 예시로 안내해 주세요.
+
+직업 이름: ${job.title}
+적성 유형: ${job.typeLabel || job.type}
+기본 소개: ${job.summary || ""}
+
+반드시 아래 JSON 형식만 출력하세요:
+{
+  "whatTheyDo": ["하는 일 1", "하는 일 2", "하는 일 3"],
+  "majors": ["관련 대학 전공 학과 1", "관련 대학 전공 학과 2", "관련 대학 전공 학과 3"],
+  "nowActivities": ["초등학생인 지금 해볼 활동 1", "활동 2", "활동 3"],
+  "skillsToGrow": ["길러야 할 능력 1: 쉬운 설명", "능력 2: 쉬운 설명", "능력 3: 쉬운 설명"]
+}
+`;
+      const { text, model } = await callGeminiWithFallback(prompt, true);
+      const cleaned = text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      const parsed = JSON.parse(cleaned);
+      parsed.usedModel = model;
+      return parsed;
+    }
+
+    function renderGuideContent(job, guide) {
+      const listItems = (arr) =>
+        (Array.isArray(arr) ? arr : [])
+          .map((item) => `<li>${escapeHtml(item)}</li>`)
+          .join("");
+
+      const badge = guide.isFallback
+        ? `<div class="notice-pill">현재 AI 서버 접속량이 많아 적성 유형 기반 기본 진로 로드맵으로 먼저 안내합니다.</div>`
+        : `<div class="notice-pill">AI 진로 안내 생성 완료 (${escapeHtml(guide.usedModel || "Gemini")})</div>`;
+
+      modalBody.innerHTML = `
+        <p style="margin:14px 0 0; color:#343a40; font-size:0.95rem;">${escapeHtml(job.summary || "")}</p>
+        ${badge}
+
+        <div class="detail-section">
+          <h3>1. 어떤 일을 할까요?</h3>
+          <ul>${listItems(guide.whatTheyDo)}</ul>
+        </div>
+
+        <div class="detail-section">
+          <h3>2. 관련 대학 및 전공 학과</h3>
+          <ul>${listItems(guide.majors)}</ul>
+        </div>
+
+        <div class="detail-section">
+          <h3>3. 지금부터 해볼 수 있는 준비 활동</h3>
+          <ul>${listItems(guide.nowActivities)}</ul>
+        </div>
+
+        <div class="detail-section">
+          <h3>4. 길러야 할 핵심 능력</h3>
+          <ul>${listItems(guide.skillsToGrow)}</ul>
+        </div>
+      `;
+    }
+
+    async function openJobModal(job) {
+      modalType.textContent = job.typeLabel || job.type;
+      modalTitle.textContent = job.title;
+      modalBackdrop.classList.add("open");
+
+      if (runtimeCache[job.title]) {
+        renderGuideContent(job, runtimeCache[job.title]);
+        return;
+      }
+
+      modalBody.innerHTML = `
+        <div class="loading-box">
+          <strong>${escapeHtml(job.title)}</strong> 직업의 전공 학과와 준비 방법을 초등학생 눈높이로 정리하고 있어요...
+        </div>
+      `;
+
+      try {
+        const guide = await fetchCareerGuide(job);
+        runtimeCache[job.title] = guide;
+        safeStorageSet(STORAGE_KEY_CACHE, JSON.stringify(runtimeCache));
+        renderGuideContent(job, guide);
+      } catch {
+        const fallbackGuide = buildOfflineFallbackGuide(job);
+        renderGuideContent(job, fallbackGuide);
+      }
+    }
+
+    function openImportModal() {
+      modalType.textContent = "데이터 관리";
+      modalTitle.textContent = "1,020개 직업 데이터 불러오기";
+      modalBackdrop.classList.add("open");
+
+      modalBody.innerHTML = `
+        <p style="margin:12px 0 0; font-size:0.92rem; color:#495057;">
+          원본 직업 도감 페이지에서 추출한 JSON 배열(<code>[{"title":"...", ...}]</code>)을 아래에 붙여넣고 <strong>적용하기</strong>를 누르면 전체 직업 목록이 등록됩니다.
+        </p>
+        <textarea id="importTextarea" class="json-box" placeholder='[{"id":1,"title":"직업명","type":"A","typeLabel":"예술형","summary":"설명","tags":["태그"]}]'></textarea>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="applyImportBtn" class="btn btn-primary" type="button">적용하기</button>
+          <button id="resetSampleBtn" class="btn btn-test" type="button">기본 12개 샘플로 초기화</button>
+        </div>
+      `;
+
+      document.getElementById("applyImportBtn").onclick = () => {
+        try {
+          const raw = document.getElementById("importTextarea").value.trim();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            alert("올바른 직업 배열(JSON) 형식이 아닙니다.");
+            return;
+          }
+          jobsList = parsed;
+          safeStorageSet(STORAGE_KEY_JOBS, JSON.stringify(jobsList));
+          apiStatus.textContent = `총 ${jobsList.length.toLocaleString()}개의 직업 데이터가 적용되었습니다!`;
+          renderJobs();
+          closeModal();
+        } catch (e) {
+          alert("JSON 형식을 읽을 수 없습니다: " + e.message);
+        }
+      };
+
+      document.getElementById("resetSampleBtn").onclick = () => {
+        jobsList = [...SAMPLE_JOBS];
+        safeStorageSet(STORAGE_KEY_JOBS, JSON.stringify(jobsList));
+        apiStatus.textContent = "기본 샘플 12개 직업으로 초기화되었습니다.";
+        renderJobs();
+        closeModal();
+      };
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    saveKeyBtn.onclick = () => {
+      const val = apiKeyInput.value.trim();
+      if (!val) {
+        apiStatus.textContent = "API 키를 입력해 주세요.";
+        return;
+      }
+      runtimeApiKey = val;
+      safeStorageSet(STORAGE_KEY_API, val);
+      apiStatus.textContent = "API 키가 저장되었습니다.";
+    };
+
+    testKeyBtn.onclick = async () => {
+      apiStatus.textContent = "사용 가능한 Gemini 모델을 순서대로 확인하고 있습니다...";
+      try {
+        const { text, model } = await callGeminiWithFallback("한 문장으로 인사해 줘.", false);
+        apiStatus.textContent = `연결 성공 (${model}): ${text.trim()}`;
+      } catch (err) {
+        apiStatus.textContent = `AI 서버 혼잡으로 기본 진로 안내 모드가 대기 중입니다. (${err.message})`;
+      }
+    };
+
+    openImportBtn.onclick = openImportModal;
+
+    searchInput.oninput = (e) => {
+      searchQuery = e.target.value;
+      renderJobs();
+    };
+
+    closeModalBtn.onclick = closeModal;
+    modalBackdrop.onclick = (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    };
+
+    initState();
+    renderFilters();
+    renderJobs();
+  </script>
+</body>
+</html>
